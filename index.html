@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>표 검산 도우미 — Table Check Helper</title>
+<meta name="description" content="웹페이지 표의 합계·평균을 즉석에서 검산하고 Excel용 TSV/CSV/마크다운으로 복사하는 브라우저 확장프로그램의 공식 안내 페이지입니다.">
+<style>
+  :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --fg:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1220; --card:#111a2e; --fg:#e2e8f0; --muted:#94a3b8; --line:#24324a; --accent:#60a5fa; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; line-height:1.65; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 64px; }
+  .badge { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+  .logo { width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg,#2563eb,#0ea5e9); color:#fff; font-weight:800; font-size:28px; display:flex; align-items:center; justify-content:center; flex:none; }
+  h1 { font-size: 26px; margin: 0; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font-size: 14px; margin: 2px 0 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding: 20px 22px; margin-bottom: 14px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  p, li { font-size: 14.5px; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  a.btn { display:inline-block; padding: 10px 16px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; font-size:14.5px; }
+  a.btn.secondary { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  a { color: var(--accent); }
+  footer { color:var(--muted); font-size:13px; margin-top:26px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="badge">
+    <div class="logo">표</div>
+    <div>
+      <h1>표 검산 도우미</h1>
+      <p class="sub">Table Check Helper · 버전 1.0.0 · 브라우저 확장프로그램</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>무엇을 하나요?</h2>
+    <p>웹페이지에 있는 표를 읽어 합계·평균을 즉석에서 검산하고, 견적서·품의서·예산표에 필요한 한글 금액 변환과 Excel용 복사(TSV/CSV/마크다운)를 한 번에 해 주는 브라우저 확장프로그램입니다.</p>
+    <ul>
+      <li>툴바 아이콘을 누를 때에만 현재 탭의 표를 읽습니다. 평소에는 어떤 웹페이지에도 접근하지 않습니다.</li>
+      <li>표 탐지·계산·변환·복사·내보내기는 모두 브라우저 안에서만 처리하며, 표 데이터를 어떤 서버로도 보내지 않습니다.</li>
+      <li>외부 요청은 PRO 라이선스 키를 확인할 때 Gumroad 라이선스 API로 키와 상품 ID만 보내는 1가지뿐입니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>개인정보·문의</h2>
+    <p>수집하는 정보와 확장프로그램이 외부로 보내는 정보를 모두 적어 둔 개인정보처리방침을 확인해 주세요.</p>
+    <div class="links">
+      <a class="btn" href="privacy.html">개인정보처리방침 보기</a>
+      <a class="btn secondary" href="mailto:clscjr8496@gmail.com">문의 메일 보내기</a>
+    </div>
+  </div>
+
+  <footer>© 2026 표 검산 도우미 · 문의: clscjr8496@gmail.com</footer>
+</main>
+</body>
+</html>
