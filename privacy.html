@@ -29,8 +29,8 @@
 </head>
 <body>
 <main>
-  <div class="badge"><div class="logo">표</div><div><h1>개인정보처리방침 — 표 검산 도우미</h1><div style="color:var(--muted);font-size:13px;">Table Check Helper · 버전 1.0.0</div></div></div>
-  <p class="upd">최종 업데이트: 2026-12-23</p>
+  <div class="badge"><div class="logo">표</div><div><h1>개인정보처리방침 — 표 검산 도우미</h1><div style="color:var(--muted);font-size:13px;">Table Check Helper · 버전 1.0.1</div></div></div>
+  <p class="upd">시행일: 2026-12-23 · 최종 업데이트: 2026-12-23</p>
 
   <div class="card summary">
     <h2>요약 (한눈에)</h2>
@@ -58,7 +58,7 @@
     <p><code>chrome.storage.local</code> (사용자의 브라우저 안에만 저장, 외부 전송 없음):</p>
     <table>
       <tr><th>항목</th><th>내용</th></tr>
-      <tr><td>라이선스 상태</td><td>입력한 라이선스 키, 확인 결과(활성/비활성), 확인 시각</td></tr>
+      <tr><td>라이선스 키·상태 (24시간 재확인용)</td><td>입력한 라이선스 키, 확인 결과(활성/비활성), 마지막 확인 시각 — 라이선스가 활성화된 동안 24시간마다 백그라운드 재확인(<code>api.gumroad.com</code>)에 사용합니다.</td></tr>
       <tr><td>무료 체험 횟수</td><td>프로 기능을 몇 회 체험했는지 (최대 3회)</td></tr>
       <tr><td>설정</td><td>테마(자동/밝게/어둡게), 표 강조 표시 여부</td></tr>
     </table>
@@ -92,6 +92,7 @@
 
   <div class="card">
     <h2>5. 문의</h2>
+    <p>시행일: <b>2026-12-23</b></p>
     <p>개인정보 관련 문의: <b>clscjr8496@gmail.com</b></p>
   </div>
 
@@ -100,7 +101,7 @@
     <h2>Privacy Policy (English summary)</h2>
     <p class="en">Table Check Helper <b>never sends table data or page content to any server</b>. All table detection, calculations, Korean amount conversion, copying and exporting happen locally in your browser. The extension does not access web pages by default; it injects its script into the current tab only when you click the toolbar icon (<code>activeTab</code> + <code>scripting</code>), and never into browser-internal pages such as <code>chrome://</code>, <code>edge://</code> or <code>about:</code>.</p>
     <p class="en">The only outbound request is the Gumroad license verification call (<code>POST https://api.gumroad.com/v2/licenses/verify</code>) sent only when you enter a PRO license key, containing only your license key and the product ID, to verify the purchase and detect refunded / charged-back / disputed purchases. While a license is active, this validity check (refund/chargeback/dispute status only) is repeated in the background <b>every 24 hours</b>, again sending only the license key and product ID. No table data or personal information is ever sent, and purchase email addresses returned by Gumroad are discarded, not stored. Locally, your browser stores your license key and status, free-trial usage (max 3) and theme/highlight settings via <code>chrome.storage.local</code>. No analytics, ads, accounts, or cookies are used.</p>
-    <p class="en">Contact: <b>clscjr8496@gmail.com</b></p>
+    <p class="en">Effective date: <b>2026-12-23</b> · Contact: <b>clscjr8496@gmail.com</b></p>
   </div>
 </main>
 </body>
