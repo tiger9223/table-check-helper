@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>웹 표 합계·교차 검산 계산기 &amp; 공문 한글 금액 변환(일금…원정) | 표 검산 도우미</title>
-<meta name="description" content="웹페이지 표의 합계가 맞는지 가로·세로 교차 검산하고, 금액을 공문용 한글 금액 '일금 … 원정'으로 바꾸는 브라우저 확장. 표 데이터는 밖으로 보내지 않고 내 브라우저에서만 계산합니다. 무료 체험 3회, PRO $7 평생.">
+<meta name="description" content="설치 없이 지금 웹에서 표 합계·교차 검산(붙여넣기)과 금액 → 공문용 한글 금액 '일금 … 원정' 변환을 무료로 계산하고, 페이지 표를 자동 검산하는 브라우저 확장을 안내합니다. 표 데이터는 밖으로 보내지 않고 내 브라우저에서만 계산합니다. 무료 체험 3회, PRO $7 평생.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tiger9223.github.io/table-check-helper/table-cross-check.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3E%ED%91%9C%3C/text%3E%3C/svg%3E">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="표 검산 도우미">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="웹 표 합계·교차 검산 &amp; 공문 한글 금액 변환 — 표 검산 도우미">
-<meta property="og:description" content="웹 표의 합계를 가로·세로 교차 검산해 불일치 칸을 빨간 박스로 표시하고, 금액은 공문용 '일금 … 원정'으로 바꿔 주는 브라우저 확장. 표 데이터는 내 브라우저에서만 처리.">
+<meta property="og:description" content="웹 표의 합계를 가로·세로 교차 검산해 불일치 칸을 빨간 박스로 표시하고, 금액은 공문용 '일금 … 원정'으로 바꿔 주는 브라우저 확장. 설치 없이 바로 쓰는 웹 무료 계산기도 함께 제공. 표 데이터는 내 브라우저에서만 처리.">
 <meta property="og:url" content="https://tiger9223.github.io/table-check-helper/table-cross-check.html">
 <meta property="og:image" content="https://tiger9223.github.io/table-check-helper/og-table-cross-check.png">
 <meta property="og:image:type" content="image/png">
@@ -32,9 +32,11 @@
   .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
   header.site { border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:5; }
   header.site .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; color:var(--fg); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; color:var(--fg); white-space:nowrap; flex:0 0 auto; }
   .brand .mark { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0ea5e9); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; }
-  nav.top a { text-decoration:none; color:var(--muted); font-size:14px; margin-left:14px; }
+  nav.top { display:flex; align-items:center; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+  nav.top::-webkit-scrollbar { display:none; }
+  nav.top a { text-decoration:none; color:var(--muted); font-size:14px; margin-left:14px; flex:0 0 auto; }
   nav.top a:hover { color:var(--accent); }
   main { padding-bottom: 56px; }
   .hero { padding: 44px 0 26px; }
@@ -43,9 +45,10 @@
   h1 .hl { color: var(--accent); }
   .lead { font-size: 17px; color: var(--muted); margin: 0 0 22px; max-width: 760px; }
   .cta { display:flex; flex-wrap:wrap; gap:10px; margin: 6px 0 10px; }
-  .btn { display:inline-block; padding: 12px 18px; border-radius:12px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:15px; }
+  .btn { display:inline-block; padding: 12px 18px; border-radius:12px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:15px; border:1px solid transparent; cursor:pointer; font-family:inherit; }
   .btn.sec { background:transparent; color:var(--accent); border:1px solid var(--line); }
   .btn.ghost { background:transparent; color:var(--muted); border:1px dashed var(--line); font-weight:600; }
+  .btn.sm { padding: 7px 12px; border-radius:9px; font-size: 13.5px; }
   .note { font-size: 13px; color: var(--muted); }
   section { margin-top: 34px; }
   h2 { font-size: clamp(20px, 3vw, 26px); margin: 0 0 12px; letter-spacing:-.01em; }
@@ -70,6 +73,11 @@
   .demo td.bad { background: var(--badbg); color: var(--bad); font-weight:700; }
   .demo td.ok { background: var(--okbg); color: var(--ok); }
   .demo .cap { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+  .panel { margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--bg); padding:12px 14px; font-size:14px; }
+  .panel .p-err { color: var(--bad); font-weight:700; }
+  .panel .p-ok { color: var(--ok); font-weight:700; }
+  .panel ul { margin:6px 0 0; }
+  .panel li { font-size:13.5px; color:var(--bad); font-weight:600; }
   code { background: var(--codebg); border-radius:5px; padding: 1px 6px; font-size: .92em; }
   .steps { counter-reset: s; list-style:none; padding:0; margin: 10px 0 0; display:grid; gap:10px; }
   .steps li { counter-increment: s; background:var(--card); border:1px solid var(--line); border-radius:12px; padding: 14px 16px 14px 52px; position:relative; }
@@ -83,6 +91,41 @@
   footer.site { border-top:1px solid var(--line); margin-top: 40px; padding: 22px 0 34px; color:var(--muted); font-size: 13px; }
   footer.site a { color: var(--muted); margin-right: 12px; }
   .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  /* 웹 무료 도구 */
+  .tool { background:var(--card); border:1px solid var(--line); border-radius:14px; padding: 18px 20px; }
+  .tool h3 { margin-bottom: 4px; }
+  .tool .tag { vertical-align: 2px; }
+  .tool label { display:block; font-size:13px; color:var(--muted); font-weight:600; margin: 10px 0 4px; }
+  .tool input[type=text], .tool textarea, .tool select, .tool input[type=number] { width:100%; padding: 10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--fg); font-family:inherit; font-size:15px; }
+  .tool textarea { min-height: 118px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; white-space: pre; overflow:auto; }
+  .tool .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+  .tool .row > * { flex: 0 0 auto; }
+  .amt-out { margin-top: 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); padding: 12px 14px; }
+  .amt-out .k { font-size:12.5px; color:var(--muted); font-weight:600; }
+  .amt-out .v { font-size: 19px; font-weight:800; letter-spacing:-.01em; }
+  .amt-out .v + .k { margin-top: 8px; }
+  .amt-line { display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; }
+  .res { margin-top: 12px; font-size: 14px; }
+  .res .sum { font-weight: 800; font-size: 15px; }
+  .res .sum.bad { color: var(--bad); }
+  .res .sum.ok { color: var(--ok); }
+  .res ul.mis { margin: 6px 0 0; padding-left: 18px; }
+  .res ul.mis li { color: var(--bad); font-weight: 600; font-size: 13.5px; }
+  table.res-t { width:100%; border-collapse:collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.res-t th, table.res-t td { border:1px solid var(--line); padding: 5px 7px; text-align:right; }
+  table.res-t th { background: var(--soft); font-weight: 600; }
+  table.res-t th:first-child, table.res-t td:first-child { text-align:left; }
+  table.res-t td.no { color: var(--bad); font-weight: 700; background: var(--badbg); }
+  table.res-t td.yes { color: var(--ok); }
+  .shot { margin: 26px 0 0; background: var(--card); border:1px solid var(--line); border-radius:14px; padding: 16px 18px; display:flex; flex-wrap:wrap; gap: 18px; align-items:flex-start; }
+  .shot img { width: 300px; max-width: 100%; height:auto; border:1px solid var(--line); border-radius: 10px; flex: 0 0 auto; }
+  .shot .txt { flex: 1 1 260px; min-width: 220px; }
+  .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .local-badge { display:inline-block; font-size: 12.5px; font-weight: 700; color: var(--ok); background: var(--okbg); border-radius: 8px; padding: 2px 10px; margin-bottom: 8px; }
+  @media (max-width: 640px) {
+    nav.top a { margin-left: 9px; font-size: 13px; }
+    .shot img { width: 100%; max-width: 320px; margin: 0 auto; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -111,17 +154,17 @@
         {
           "@type": "Question",
           "name": "웹 표 합계 검산은 어떻게 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "확장 툴바 아이콘을 눌러 현재 탭의 표를 인식한 뒤 표를 선택하면 숫자 열의 합계·평균·개수·최소·최대를 보여 줍니다. 합계·소계 행은 자동으로 빼고 계산합니다. PRO에서는 합계 라벨이 붙은 행·열을 가로·세로로 대조하는 교차 검산까지 합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "확장 툴바 아이콘을 눌러 현재 탭의 표를 인식한 뒤 표를 선택하면 숫자 열의 합계·평균·개수·최소·최대를 보여 줍니다. 합계·소계 행은 자동으로 빼고 계산합니다. PRO에서는 합계 라벨이 붙은 행·열을 가로·세로로 대조하는 교차 검산까지 합니다. 설치 없이 표를 붙여넣어 합계·교차 검산을 해 보려면 이 페이지의 '바로 쓰는 웹 무료 도구'를 쓰면 됩니다." }
         },
         {
           "@type": "Question",
           "name": "금액을 공문용 '일금 … 원정' 표기로 바꿔 주나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네. 12,340,000을 '일천이백삼십사만 원'과 공문용 '일금 일천이백삼십사만 원정'으로 바꿔 줍니다. 표에서 숫자 칸을 클릭하면 그 금액을 바로 한글 금액으로 변환합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 12,340,000을 '일천이백삼십사만 원'과 공문용 '일금 일천이백삼십사만 원정'으로 바꿔 줍니다. 표에서 숫자 칸을 클릭하면 그 금액을 바로 한글 금액으로 변환합니다. 이 페이지의 웹 무료 도구에서도 설치 없이 바로 변환할 수 있습니다." }
         },
         {
           "@type": "Question",
           "name": "표 데이터가 서버로 전송되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 표 탐지·계산·한글 금액 변환·복사는 모두 브라우저 안에서만 처리하고 표 데이터는 어떤 서버로도 보내지 않습니다. 외부 통신은 PRO 라이선스 키를 Gumroad 라이선스 서버(api.gumroad.com)로 보내 확인할 때뿐입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 표 탐지·계산·한글 금액 변환·복사는 모두 브라우저 안에서만 처리하고 표 데이터는 어떤 서버로도 보내지 않습니다. 이 페이지의 웹 무료 도구도 입력한 금액과 붙여넣은 표를 브라우저 안에서만 계산합니다. 외부 통신은 PRO 라이선스 키를 Gumroad 라이선스 서버(api.gumroad.com)로 보내 확인할 때뿐입니다." }
         },
         {
           "@type": "Question",
@@ -131,12 +174,12 @@
         {
           "@type": "Question",
           "name": "어떤 브라우저에서 쓸 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Microsoft Edge 추가 기능 스토어에서 정식 게시 중이며(zip 수동 설치로 Chrome·Edge 등 Chromium 브라우저에 설치 가능), Firefox 140 이상에서는 승인 전까지 임시 설치만 됩니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Microsoft Edge 추가 기능 스토어에서 정식 게시 중이며(zip 수동 설치로 Chrome·Edge 등 Chromium 브라우저에 설치 가능), Firefox 140 이상에서는 승인 전까지 임시 설치만 됩니다. Chrome 웹 스토어에는 v1.0.2를 심사 제출한 상태입니다." }
         },
         {
           "@type": "Question",
           "name": "무료로 어디까지 쓸 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "표 인식·합계·평균·개수·최소·최대, 한글 금액 변환, TSV/CSV/마크다운 복사는 무료입니다. 교차 검산·단위 일괄 정규화·전체 표 일괄 내보내기·검산 리포트 복사는 무료 체험 3회 뒤 PRO($7, 1회 구매·평생) 라이선스로 엽니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "표 인식·합계·평균·개수·최소·최대, 한글 금액 변환, TSV/CSV/마크다운 복사는 무료입니다. 교차 검산·단위 일괄 정규화·전체 표 일괄 내보내기·검산 리포트 복사는 무료 체험 3회 뒤 PRO($7, 1회 구매·평생) 라이선스로 엽니다. 이 페이지의 웹 무료 도구(금액 변환·표 붙여넣기 검산)는 설치 없이 무료입니다." }
         }
       ]
     }
@@ -149,6 +192,7 @@
   <div class="wrap">
     <a class="brand" href="./"><span class="mark">표</span>표 검산 도우미</a>
     <nav class="top">
+      <a href="#tool">바로 쓰기</a>
       <a href="#what">기능</a>
       <a href="#how">사용법</a>
       <a href="#price">가격</a>
@@ -162,14 +206,65 @@
   <div class="hero">
     <span class="eyebrow">웹 표 합계·교차 검산 · 공문 한글 금액 변환</span>
     <h1>웹 표 합계·교차 검산 &amp; <span class="hl">공문 한글 금액('일금…원정') 변환</span></h1>
-    <p class="lead">견적서·품의서·예산표 같은 웹페이지 표를 열어 두고 툴바 아이콘만 누르면, <b>가로·세로 합계가 서로 맞는지 교차 검산</b>하고 숫자를 <b>공문용 한글 금액 "일금 … 원정"</b>으로 바꿔 줍니다. 표 데이터는 밖으로 나가지 않고 내 브라우저 안에서만 계산합니다.</p>
+    <p class="lead">견적서·품의서·예산표 같은 웹페이지 표를 열어 두고 툴바 아이콘만 누르면, <b>가로·세로 합계가 서로 맞는지 교차 검산</b>하고 숫자를 <b>공문용 한글 금액 "일금 … 원정"</b>으로 바꿔 줍니다. 교차 검산은 무료 체험 3회 뒤 PRO 기능이고, 아래 <a href="#tool">바로 쓰는 웹 무료 도구</a>는 설치 없이 지금 바로 쓸 수 있습니다. 표 데이터는 밖으로 나가지 않고 내 브라우저 안에서만 계산합니다.</p>
     <div class="cta">
-      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Edge 추가 기능에서 설치</a>
-      <a class="btn sec" href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">무료 체험 zip (v1.0.2)</a>
-      <a class="btn sec" href="https://clscjr.gumroad.com/l/table-check-helper-pro">Gumroad PRO · $7 평생</a>
+      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
     </div>
-    <p class="note">Microsoft Edge 추가 기능 스토어 게시본 v1.0.1 · v1.0.2 심사 중 · Firefox 140+는 임시 설치(zip)만 가능 · 무료 체험 3회 · PRO $7 1회 구매 평생 사용</p>
+    <p class="note">Chrome 웹 스토어 심사 중 — 승인되면 Chrome에서도 설치할 수 있습니다. · Firefox 140+는 임시 설치(zip)만 가능 · PRO $7 (1회 구매·평생)은 <a href="#price">가격 안내</a> 참고</p>
   </div>
+
+  <section id="tool">
+    <h2>바로 쓰는 웹 무료 도구 <span class="local-badge">100% 브라우저 로컬 처리</span></h2>
+    <p class="note" style="margin-top:-4px">설치 없이 지금 쓸 수 있습니다. 입력한 금액과 붙여넣은 표 데이터는 <b>서버로 전송되지 않고 이 브라우저 안에서만</b> 계산합니다.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="tool" id="tool-amount">
+        <h3><span class="tag free">무료</span> ① 금액 → 공문 한글 금액</h3>
+        <p class="note" style="margin:2px 0 0">금액을 입력하면 한글 금액과 공문용 <code>일금 … 원정</code> 표기가 바로 나옵니다. (확장과 같은 변환 로직)</p>
+        <label for="amtInput">금액 (원)</label>
+        <input id="amtInput" type="text" inputmode="numeric" autocomplete="off" value="12,340,000" placeholder="예: 12,340,000">
+        <div class="amt-out" aria-live="polite">
+          <div class="amt-line">
+            <div>
+              <div class="k">한글 금액</div>
+              <div class="v" id="amtPlain">일천이백삼십사만 원</div>
+            </div>
+          </div>
+          <div class="amt-line">
+            <div>
+              <div class="k">공문용 표기</div>
+              <div class="v" id="amtFormal">일금 일천이백삼십사만 원정</div>
+            </div>
+            <button type="button" class="btn sec sm" id="amtCopy">공문용 복사</button>
+          </div>
+        </div>
+        <p class="note" id="amtNote" style="margin:8px 0 0"></p>
+      </div>
+
+      <div class="tool" id="tool-table">
+        <h3><span class="tag free">무료</span> ② 표 붙여넣기 → 합계·교차 검산</h3>
+        <p class="note" style="margin:2px 0 0">Excel에서 복사한 표(탭), CSV(쉼표), 줄바꿈 구분 글을 붙여넣고 <b>검산하기</b>를 누르세요. ‘합계·총계’ 행·열이 있으면 가로·세로 교차 검산까지 합니다.</p>
+        <label for="tblInput">표 붙여넣기</label>
+        <textarea id="tblInput" spellcheck="false" placeholder="항목&#9;1분기&#9;2분기&#9;행 합계&#10;인건비&#9;12,000,000&#9;11,500,000&#9;23,500,000&#10;운영비&#9;1,800,000&#9;1,650,000&#9;3,450,000&#10;합계&#9;13,800,000&#9;13,150,000&#9;26,950,000"></textarea>
+        <div class="row">
+          <button type="button" class="btn sm" id="tblRun">검산하기</button>
+          <button type="button" class="btn sec sm" id="tblExample">예시 표 채우기</button>
+          <button type="button" class="btn ghost sm" id="tblClear">지우기</button>
+        </div>
+        <div class="res" id="tblOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shot">
+    <figure class="shot" style="margin-top:26px">
+      <img src="assets/table-popup.png" width="420" height="1060" loading="lazy" alt="표 검산 도우미 확장 팝업 실제 화면: 페이지의 표 목록, 표별 합계·평균·최소~최대, 숫자→한글 금액 변환">
+      <div class="txt">
+        <h2 style="font-size:20px">실제 확장 팝업 화면</h2>
+        <p>툴바 아이콘을 누르자마자 현재 탭에서 찾은 표 목록이 번호로 뜨고, 표를 고르면 숫자 열의 <b>합계·평균·개수·최소·최대</b>가 바로 계산됩니다. 아래 <b>숫자 → 한글 금액</b> 칸에 금액을 넣으면 <b>일금 … 원정</b> 표기가 즉시 나옵니다.</p>
+        <p class="note">위 이미지는 v1.0.2 실제 팝업을 캡처한 화면입니다. 표 데이터는 어디로도 전송되지 않습니다.</p>
+      </div>
+    </figure>
+  </section>
 
   <section id="pain">
     <h2>엑셀로 복사해서 눈으로 더해 보셨나요?</h2>
@@ -211,7 +306,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3><span class="tag pro">PRO</span> 가로·세로 교차 합계 검산</h3>
+        <h3><span class="tag pro">PRO · 체험 3회</span> 가로·세로 교차 합계 검산</h3>
         <ul>
           <li><b>합계·총계·소계·계·total</b> 라벨이 붙은 행·열을 자동 인식해 세로 합 · 가로 합 · 총합계를 서로 대조</li>
           <li>불일치한 칸을 <b>빨간 박스</b>로 표시하고 <b>차이 금액</b> 안내</li>
@@ -221,7 +316,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3><span class="tag pro">PRO</span> 단위 정규화 · 일괄 내보내기</h3>
+        <h3><span class="tag pro">PRO · 체험 3회</span> 단위 정규화 · 일괄 내보내기</h3>
         <ul>
           <li><b>단위 일괄 정규화</b>: (원)·(천원)·(만원)·(백만원)·(천만원)·(억원) 열을 원/천원/백만원으로 환산하고 원본 단위 합계도 함께 표시</li>
           <li><b>여러 표 일괄 내보내기</b>: 페이지의 모든 표를 표별 CSV와 JSON 1개로 내려받기</li>
@@ -259,7 +354,14 @@
           <tr><td><b>합계</b></td><td>18,000,000</td><td>17,350,000</td><td class="ok">35,350,000</td></tr>
         </tbody>
       </table>
-      <p class="cap">예시: 운영비 행 합계는 1,800,000 + 1,650,000 = 3,450,000인데 3,550,000으로 적혀 있어 <b>빨간 박스</b>로 표시되고 차이 금액 100,000원을 알려 줍니다. (화면 예시이며 실제 확장은 페이지의 표를 직접 대조합니다.)</p>
+      <div class="panel">
+        <div class="p-err">합계 불일치 1건 발견! (검산 6개 항목)</div>
+        <ul>
+          <li>[운영비] 가로 합이 100,000 차이 — 표기 합계 3,550,000 vs 실제 합 3,450,000</li>
+        </ul>
+      </div>
+      <p class="cap">확장 v1.0.2를 이 표에 실제로 돌린 결과입니다. <b>운영비 행 합계</b>는 1,800,000 + 1,650,000 = 3,450,000인데 3,550,000으로 적혀 있어 그 칸만 빨간 박스로 표시되고, 차이 금액 100,000원을 알려 줍니다.</p>
+      <p class="cap">행 합계 열을 그대로 더하면 23,500,000 + 8,400,000 + 3,550,000 = 35,450,000이지만 총합계 칸은 35,350,000입니다. 확장은 <b>총합계 칸을 행 합계들의 합이 아니라 데이터 셀 6개의 실제 합</b>(12,000,000 + 11,500,000 + 4,200,000 + 4,200,000 + 1,800,000 + 1,650,000 = 35,350,000)과 대조하므로 총합계는 통과로 표시합니다. 어긋난 원인은 운영비 행 합계 한 칸뿐입니다. (세로 합계 1분기 18,000,000 · 2분기 17,350,000도 각각 데이터 합과 일치합니다.)</p>
     </div>
     <div class="demo" style="margin-top:14px">
       <p style="margin:0 0 8px"><b>한글 금액 변환 예시</b></p>
@@ -296,25 +398,25 @@
     </table>
     <p class="note">결제는 Gumroad에서 카드로 한 번, 라이선스 키를 팝업의 "프로 라이선스" 칸에 넣으면 됩니다. 환불·분쟁된 키는 24시간 주기 확인으로 자동 비활성화됩니다. 3회 체험이 끝나도 무료 기능은 계속 쓸 수 있습니다.</p>
     <div class="links">
-      <a class="btn" href="https://clscjr.gumroad.com/l/table-check-helper-pro">Gumroad에서 PRO ($7) 구매</a>
-      <a class="btn sec" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Edge 추가 기능에서 무료 설치</a>
-      <a class="btn sec" href="https://github.com/tiger9223/table-check-helper/releases">GitHub 릴리스(zip)</a>
+      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
+      <a class="btn sec" href="https://clscjr.gumroad.com/l/table-check-helper-pro">Gumroad에서 PRO ($7) 구매</a>
     </div>
+    <p class="note" style="margin-top:12px">보조 설치 경로 — <a href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">무료 체험 zip (v1.0.2)</a>는 압축을 풀어 브라우저 확장 페이지에서 <b>개발자 모드</b>를 켜고 ‘압축 해제된 확장 프로그램 로드’로 설치합니다(일반 사용자에게는 Edge 스토어 설치를 권장). <a href="https://github.com/tiger9223/table-check-helper/releases">GitHub 릴리스(모든 zip)</a></p>
   </section>
 
   <section id="faq">
     <h2>자주 묻는 질문</h2>
     <details class="faq" open>
       <summary>웹 표 합계 검산은 어떻게 하나요?</summary>
-      <p>확장 툴바 아이콘을 눌러 현재 탭의 표를 인식한 뒤 표를 선택하면 숫자 열의 합계·평균·개수·최소·최대를 보여 줍니다. 합계·소계 행은 자동으로 빼고 계산합니다. PRO에서는 합계 라벨이 붙은 행·열을 가로·세로로 대조하는 교차 검산까지 합니다.</p>
+      <p>확장 툴바 아이콘을 눌러 현재 탭의 표를 인식한 뒤 표를 선택하면 숫자 열의 합계·평균·개수·최소·최대를 보여 줍니다. 합계·소계 행은 자동으로 빼고 계산합니다. PRO에서는 합계 라벨이 붙은 행·열을 가로·세로로 대조하는 교차 검산까지 합니다. 설치 없이 표를 붙여넣어 합계·교차 검산을 해 보려면 이 페이지의 ‘바로 쓰는 웹 무료 도구’를 쓰면 됩니다.</p>
     </details>
     <details class="faq">
       <summary>금액을 공문용 '일금 … 원정' 표기로 바꿔 주나요?</summary>
-      <p>네. 12,340,000을 '일천이백삼십사만 원'과 공문용 '일금 일천이백삼십사만 원정'으로 바꿔 줍니다. 표에서 숫자 칸을 클릭하면 그 금액을 바로 한글 금액으로 변환합니다.</p>
+      <p>네. 12,340,000을 '일천이백삼십사만 원'과 공문용 '일금 일천이백삼십사만 원정'으로 바꿔 줍니다. 표에서 숫자 칸을 클릭하면 그 금액을 바로 한글 금액으로 변환합니다. 이 페이지의 웹 무료 도구에서도 설치 없이 바로 변환할 수 있습니다.</p>
     </details>
     <details class="faq">
       <summary>표 데이터가 서버로 전송되나요?</summary>
-      <p>아니요. 표 탐지·계산·한글 금액 변환·복사는 모두 브라우저 안에서만 처리하고 표 데이터는 어떤 서버로도 보내지 않습니다. 외부 통신은 PRO 라이선스 키를 Gumroad 라이선스 서버(api.gumroad.com)로 보내 확인할 때뿐입니다.</p>
+      <p>아니요. 표 탐지·계산·한글 금액 변환·복사는 모두 브라우저 안에서만 처리하고 표 데이터는 어떤 서버로도 보내지 않습니다. 이 페이지의 웹 무료 도구도 입력한 금액과 붙여넣은 표를 브라우저 안에서만 계산합니다. 외부 통신은 PRO 라이선스 키를 Gumroad 라이선스 서버(api.gumroad.com)로 보내 확인할 때뿐입니다.</p>
     </details>
     <details class="faq">
       <summary>Excel로 옮길 수 있나요?</summary>
@@ -322,17 +424,18 @@
     </details>
     <details class="faq">
       <summary>어떤 브라우저에서 쓸 수 있나요?</summary>
-      <p>Microsoft Edge 추가 기능 스토어에서 정식 게시 중이며(zip 수동 설치로 Chrome·Edge 등 Chromium 브라우저에 설치 가능), Firefox 140 이상에서는 승인 전까지 임시 설치만 됩니다.</p>
+      <p>Microsoft Edge 추가 기능 스토어에서 정식 게시 중이며(zip 수동 설치로 Chrome·Edge 등 Chromium 브라우저에 설치 가능), Firefox 140 이상에서는 승인 전까지 임시 설치만 됩니다. Chrome 웹 스토어에는 v1.0.2를 심사 제출한 상태입니다.</p>
     </details>
     <details class="faq">
       <summary>무료로 어디까지 쓸 수 있나요?</summary>
-      <p>표 인식·합계·평균·개수·최소·최대, 한글 금액 변환, TSV/CSV/마크다운 복사는 무료입니다. 교차 검산·단위 일괄 정규화·전체 표 일괄 내보내기·검산 리포트 복사는 무료 체험 3회 뒤 PRO($7, 1회 구매·평생) 라이선스로 엽니다.</p>
+      <p>표 인식·합계·평균·개수·최소·최대, 한글 금액 변환, TSV/CSV/마크다운 복사는 무료입니다. 교차 검산·단위 일괄 정규화·전체 표 일괄 내보내기·검산 리포트 복사는 무료 체험 3회 뒤 PRO($7, 1회 구매·평생) 라이선스로 엽니다. 이 페이지의 웹 무료 도구(금액 변환·표 붙여넣기 검산)는 설치 없이 무료입니다.</p>
     </details>
   </section>
 
   <section id="links">
     <h2>더 보기</h2>
-    <p>표 검산 도우미는 <b>날짜·기한 검산 도우미</b>의 자매 확장입니다. 날짜 계산(민법 초일 불산입·기한 만료일 계산)이 필요하면 <a href="https://tiger9223.github.io/date-check-helper/">날짜·기한 검산 도우미</a>를 보세요.</p>
+    <p>표 검산 도우미는 <b>날짜·기한 검산 도우미</b>의 자매 확장입니다. 날짜 계산(민법 초일 불산입·기한 만료일 계산)이 필요하면 <a href="https://tiger9223.github.io/date-check-helper/civil-deadline.html">날짜·기한 검산 도우미 — 민법 초일 불산입 기한 만료일 계산</a>을 보세요.</p>
+    <p><b>다른 무료 업무 도구</b>: <a href="https://tiger9223.github.io/fixed-cost-2027/">2027 고정비·생활비 누수 진단기</a> · <a href="https://tiger9223.github.io/date-check-helper/">날짜·기한 검산 도우미</a> · <a href="https://tiger9223.github.io/">전체 도구 안내(호스트 홈)</a></p>
     <div class="links">
       <a class="btn sec" href="./">제품 안내(index)</a>
       <a class="btn sec" href="privacy.html">개인정보처리방침</a>
@@ -345,8 +448,771 @@
 
 <footer class="site">
   <div class="wrap">
-    © 2026 표 검산 도우미 · <a href="./">제품 안내</a><a href="privacy.html">개인정보처리방침</a><a href="https://github.com/tiger9223/table-check-helper">GitHub</a> · 문의: clscjr8496@gmail.com
+    © 2026 표 검산 도우미 · <a href="./">제품 안내</a><a href="privacy.html">개인정보처리방침</a><a href="https://tiger9223.github.io/fixed-cost-2027/">고정비 진단기</a><a href="https://tiger9223.github.io/date-check-helper/civil-deadline.html">날짜 검산</a><a href="https://github.com/tiger9223/table-check-helper">GitHub</a> · 문의: clscjr8496@gmail.com
   </div>
 </footer>
+
+<script>
+/* 웹 무료 도구 — 확장 v1.0.2 core/analyzer.js 의 계산 함수를 그대로 옮긴 브라우저 로컬 계산기 (네트워크 없음) */
+(function () {
+  'use strict';
+
+  var MAX_SAFE = 9007199254740991;
+
+  var SUFFIX_DEFS = [
+    ['억원', 1e8, '원'], ['천만원', 1e7, '원'], ['백만원', 1e6, '원'], ['천원', 1e3, '원'], ['만원', 1e4, '원'],
+    ['억', 1e8, '원'], ['만', 1e4, '원'], ['원', 1, '원'], ['달러', 1, '달러'], ['usd', 1, '달러'],
+    ['퍼센트', 1, '%'], ['%', 1, '%'], ['개월', 1, 'count'], ['시간', 1, 'count'], ['건', 1, 'count'],
+    ['개', 1, 'count'], ['명', 1, 'count'], ['대', 1, 'count'], ['회', 1, 'count'], ['일', 1, 'count'],
+    ['점', 1, 'count'], ['세', 1, 'count']
+  ];
+
+  function parseNumber(input) {
+    if (typeof input === 'number') {
+      if (!isFinite(input)) return null;
+      return { value: input, unit: '', rawUnit: '', factor: 1, kind: 'number', negative: input < 0, raw: String(input) };
+    }
+    if (input === null || input === undefined) return null;
+    var raw = String(input);
+    var s = raw.trim();
+    if (!s) return null;
+    try { s = s.normalize('NFKC'); } catch (e) {}
+    s = s.replace(/[\s\u00a0\u200b\u200c\u200d\ufeff]/g, '');
+    if (/^[-–—−]+$/.test(s)) return null;
+    if (/^(n\/a|none|null|nan|tbd|미정|없음)$/i.test(s)) return null;
+
+    var negative = false;
+    var leadCurrency = '';
+    if (/^\(.+\)$/.test(s)) { negative = true; s = s.slice(1, -1); }
+    else if (/^[△▲]/.test(s)) { negative = true; s = s.slice(1); }
+    else if (/^[-−–—]/.test(s)) { negative = true; s = s.slice(1); }
+    if (!s) return null;
+
+    var symMatch = s.match(/^([₩￦$€£¥]+)/);
+    if (symMatch) {
+      leadCurrency = /[₩￦]/.test(symMatch[1]) ? '원' : '달러';
+      s = s.slice(symMatch[1].length);
+    }
+    if (!s) return null;
+
+    var rawUnit = '';
+    var factor = 1;
+    var unit = '';
+    var kind = 'number';
+    var lower = s.toLowerCase();
+    for (var i = 0; i < SUFFIX_DEFS.length; i++) {
+      var def = SUFFIX_DEFS[i][0];
+      if (lower.length > def.length && lower.slice(-def.length) === def) {
+        rawUnit = s.slice(s.length - def.length);
+        factor = SUFFIX_DEFS[i][1];
+        unit = SUFFIX_DEFS[i][2];
+        if (unit === '%') kind = 'percent';
+        else if (unit === 'count') kind = 'count';
+        s = s.slice(0, s.length - def.length);
+        break;
+      }
+    }
+    if (!unit && leadCurrency) unit = leadCurrency;
+    if (!s) return null;
+
+    if (!/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(s)) return null;
+
+    var num = parseFloat(s.replace(/,/g, ''));
+    if (!isFinite(num)) return null;
+    var value = num * factor;
+    if (Math.abs(value) > MAX_SAFE) return null;
+    if (negative) value = -value;
+    return { value: value, unit: unit, rawUnit: rawUnit, factor: factor, kind: kind, negative: negative, raw: raw };
+  }
+
+  function parseNumberValue(input) {
+    var p = parseNumber(input);
+    return p && p.kind !== 'percent' && p.kind !== 'count' ? p.value : (p ? p.value : null);
+  }
+
+  function roundTo(n, digits) {
+    var f = Math.pow(10, digits === undefined ? 6 : digits);
+    var r = Math.round((n + Number.EPSILON) * f) / f;
+    return Object.is(r, -0) ? 0 : r;
+  }
+
+  function formatNumber(n, opts) {
+    opts = opts || {};
+    if (n === null || n === undefined || !isFinite(n)) return '-';
+    var maxFrac = opts.maxFractionDigits === undefined ? 4 : opts.maxFractionDigits;
+    var rounded = roundTo(n, maxFrac);
+    var neg = rounded < 0;
+    var abs = Math.abs(rounded);
+    var fixed = abs.toFixed(maxFrac);
+    if (maxFrac > 0) fixed = fixed.replace(/0+$/, '').replace(/\.$/, '');
+    var parts = fixed.split('.');
+    var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts[1] ? intPart + '.' + parts[1] : intPart;
+    return (neg ? '-' : '') + out;
+  }
+
+  function formatWithUnit(n, unit) {
+    if (n === null || n === undefined || !isFinite(n)) return '-';
+    var u = unit || '';
+    var num = formatNumber(n, { maxFractionDigits: 2 });
+    if (u === '원') return num + '원';
+    if (u === '달러') return '$' + num;
+    if (u === '%') return num + '%';
+    if (u === 'count') return num + '개';
+    return u ? num + u : num;
+  }
+
+  var KO_DIGITS = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  var KO_PLACES = ['', '십', '백', '천'];
+  var KO_GROUP_SUFFIX = ['', '만', '억', '조', '경'];
+
+  function groupToKorean(n) {
+    var str = String(n);
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var d = Number(str.charAt(i));
+      if (d === 0) continue;
+      out += KO_DIGITS[d] + KO_PLACES[str.length - 1 - i];
+    }
+    return out;
+  }
+
+  function toKoreanAmount(input, options) {
+    options = options || {};
+    var n = typeof input === 'number' ? input : parseNumberValue(input);
+    if (n === null || n === undefined || !isFinite(n)) return '';
+    var neg = n < 0;
+    var abs = Math.round(Math.abs(n));
+    var body;
+    if (abs === 0) {
+      body = '영';
+    } else if (abs > 1e20) {
+      return '';
+    } else {
+      var groups = [];
+      var rest = abs;
+      while (rest > 0) {
+        groups.push(rest % 10000);
+        rest = Math.floor(rest / 10000);
+      }
+      var chunks = [];
+      for (var gi = groups.length - 1; gi >= 0; gi--) {
+        if (groups[gi] === 0) continue;
+        chunks.push(groupToKorean(groups[gi]) + KO_GROUP_SUFFIX[gi]);
+      }
+      body = chunks.join(' ');
+    }
+    var out = (neg ? '마이너스 ' : '') + body;
+    if (options.unit === false) return out;
+    if (options.formal) return '일금 ' + out + ' 원정';
+    return out + ' 원';
+  }
+
+  function normalizeLabel(text) {
+    return String(text === null || text === undefined ? '' : text)
+      .replace(/[\s\u00a0]/g, '')
+      .replace(/[:：]/g, '')
+      .replace(/^[ㄱ-ㅎㅏ-ㅣ\-–—•·*※<>\[\]\(\)（）【】]+/g, '')
+      .replace(/[()\[\]（）【】]/g, '')
+      .toLowerCase();
+  }
+  var TOTAL_LABEL_RE = /^(합계|총계|소계|합|계|total|grandtotal|subtotal|sum|all)$/i;
+  var TOTAL_SUFFIX_RE = /(합계|총계|소계)$/;
+
+  function isTotalLabel(text) {
+    var t = normalizeLabel(text);
+    if (!t) return false;
+    t = t.replace(/(억원|천만원|백만원|천원|만원|원|달러|usd|퍼센트|%)$/, '');
+    if (!t) return false;
+    if (TOTAL_LABEL_RE.test(t)) return true;
+    if (t.length <= 20 && TOTAL_SUFFIX_RE.test(t)) return true;
+    return false;
+  }
+
+  var UNIT_CANON = {
+    '원': '원', '천원': '천원', '만원': '만원', '백만원': '백만원', '천만원': '천만원', '억원': '억원', '억': '억원',
+    '달러': '달러', 'usd': '달러', '$': '달러', '%': '%', '퍼센트': '%',
+    '건': 'count', '개': 'count', '명': 'count', '대': 'count', '회': 'count', '개월': 'count', '일': 'count', '시간': 'count', '점': 'count', '세': 'count'
+  };
+  var KRW_MULT = { '원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '천만원': 1e7, '억원': 1e8 };
+
+  function normalizeUnitToken(tok) {
+    if (!tok) return '';
+    var t = String(tok).trim().toLowerCase().replace(/\s+/g, '');
+    if (t === 'krw') return '원';
+    return UNIT_CANON[t] || '';
+  }
+
+  function detectUnitFromText(text) {
+    if (!text) return '';
+    var s = String(text).replace(/\s+/g, '');
+    var paren = s.match(/[\(\[（【]([^\)\]）】]{1,10})[\)\]）】]\s*$/);
+    if (paren) {
+      var u = normalizeUnitToken(paren[1]);
+      if (u) return u;
+      var inner = paren[1].match(/(?:단위[:：]?)?(억원|천만원|백만원|천원|만원|원|달러|usd|%|퍼센트)/i);
+      if (inner) { u = normalizeUnitToken(inner[1]); if (u) return u; }
+    }
+    var unitColon = s.match(/단위[:：]?(억원|천만원|백만원|천원|만원|원|달러|usd|%|퍼센트)/i);
+    if (unitColon) return normalizeUnitToken(unitColon[1]) || '';
+    var bare = normalizeUnitToken(s);
+    if (bare) return bare;
+    return '';
+  }
+
+  function columnHeaderUnit(matrix, col, headerRowCount) {
+    for (var r = headerRowCount - 1; r >= 0; r--) {
+      var txt = matrix[r] && matrix[r][col] != null ? String(matrix[r][col]) : '';
+      if (txt.trim()) return detectUnitFromText(txt);
+    }
+    for (var r2 = 0; r2 < headerRowCount; r2++) {
+      var txt2 = matrix[r2] && matrix[r2][col] != null ? String(matrix[r2][col]) : '';
+      if (txt2.trim()) {
+        var u = detectUnitFromText(txt2);
+        if (u) return u;
+      }
+    }
+    return '';
+  }
+
+  function rowNumericRatio(row) {
+    var nonEmpty = 0, numeric = 0;
+    for (var c = 0; c < row.length; c++) {
+      var t = String(row[c] == null ? '' : row[c]).trim();
+      if (!t) continue;
+      nonEmpty++;
+      var p = parseNumber(t);
+      if (p && p.kind !== 'count') numeric++;
+    }
+    return { nonEmpty: nonEmpty, numeric: numeric, ratio: nonEmpty ? numeric / nonEmpty : 0 };
+  }
+
+  function detectHeaderRowCount(matrix) {
+    if (!matrix || matrix.length < 2) return 0;
+    var first = rowNumericRatio(matrix[0]);
+    if (first.nonEmpty === 0) return 0;
+    if (first.numeric > 0) return 0;
+    for (var r = 1; r < matrix.length; r++) {
+      if (rowNumericRatio(matrix[r]).numeric > 0) return 1;
+    }
+    return 0;
+  }
+
+  function bodyRowIndexes(matrix, headerRowCount, totalRows) {
+    var out = [];
+    var ts = {};
+    (totalRows || []).forEach(function (i) { ts[i] = true; });
+    for (var r = headerRowCount; r < matrix.length; r++) if (!ts[r]) out.push(r);
+    return out;
+  }
+
+  function findTotalRows(matrix, headerRowCount) {
+    var out = [];
+    for (var r = headerRowCount; r < matrix.length; r++) {
+      var row = matrix[r] || [];
+      for (var c = 0; c < Math.min(2, row.length); c++) {
+        var t = String(row[c] == null ? '' : row[c]).trim();
+        if (!t) continue;
+        if (parseNumber(t)) continue;
+        if (isTotalLabel(t)) { out.push(r); break; }
+      }
+    }
+    return out;
+  }
+
+  function findTotalCols(matrix, headerRowCount) {
+    var out = [];
+    if (!matrix.length) return out;
+    var cols = matrix[0].length;
+    for (var c = 0; c < cols; c++) {
+      for (var r = 0; r < headerRowCount; r++) {
+        var t = matrix[r] && matrix[r][c] != null ? String(matrix[r][c]) : '';
+        if (isTotalLabel(t)) { out.push(c); break; }
+      }
+    }
+    return out;
+  }
+
+  function columnName(matrix, col, headerRowCount) {
+    var parts = [];
+    for (var r = 0; r < headerRowCount; r++) {
+      var t = matrix[r] && matrix[r][col] != null ? String(matrix[r][col]).trim() : '';
+      if (t && parts.indexOf(t) === -1) parts.push(t);
+    }
+    if (parts.length) return parts.join(' ');
+    var label = String.fromCharCode(65 + (col % 26)) + (col >= 26 ? String(Math.floor(col / 26)) : '');
+    return '열 ' + label;
+  }
+
+  function cellBaseValue(matrix, r, c, headerUnit) {
+    var row = matrix[r];
+    if (!row) return null;
+    var p = parseNumber(row[c]);
+    if (!p) return null;
+    if (headerUnit === '%' || headerUnit === 'count') return null;
+    if (p.kind === 'percent' || p.kind === 'count') return null;
+    var ru = normalizeUnitToken(p.rawUnit);
+    if (p.rawUnit) {
+      if (KRW_MULT[ru] || ru === '달러') return p.value;
+      return p.value;
+    }
+    if (headerUnit && KRW_MULT[headerUnit]) return p.value * KRW_MULT[headerUnit];
+    return p.value;
+  }
+
+  function cellText(v) { return v === null || v === undefined ? '' : String(v); }
+
+  function trimMatrix(matrix) {
+    var rows = matrix.map(function (r) { return r.map(cellText); });
+    while (rows.length && rows[rows.length - 1].every(function (c) { return c.trim() === ''; })) rows.pop();
+    if (!rows.length) return [];
+    var maxC = 0;
+    rows.forEach(function (r) { for (var c = r.length - 1; c >= 0; c--) { if (r[c].trim() !== '') { maxC = Math.max(maxC, c + 1); break; } } });
+    return rows.map(function (r) {
+      var out = r.slice(0, maxC);
+      while (out.length < maxC) out.push('');
+      return out;
+    });
+  }
+
+  function computeColumnStats(matrix, col, headerRowCount, totalRows) {
+    var rows = bodyRowIndexes(matrix, headerRowCount, totalRows);
+    var values = [];
+    var unitVotes = {};
+    var kinds = {};
+    var headerUnit = columnHeaderUnit(matrix, col, headerRowCount);
+    if (headerUnit === '%' || headerUnit === 'count') kinds[headerUnit === '%' ? 'percent' : 'count'] = 1;
+    for (var i = 0; i < rows.length; i++) {
+      var cell = matrix[rows[i]] && matrix[rows[i]][col];
+      var p = parseNumber(cell);
+      if (!p) continue;
+      if (p.kind === 'percent' || p.kind === 'count') {
+        kinds[p.kind] = (kinds[p.kind] || 0) + 1;
+        if (p.rawUnit) unitVotes[p.rawUnit] = (unitVotes[p.rawUnit] || 0) + 1;
+        continue;
+      }
+      var base = cellBaseValue(matrix, rows[i], col, headerUnit);
+      if (base === null) continue;
+      values.push(base);
+      if (p.rawUnit) unitVotes[p.rawUnit] = (unitVotes[p.rawUnit] || 0) + 1;
+    }
+    var topUnit = '';
+    var topCount = 0;
+    Object.keys(unitVotes).forEach(function (u) { if (unitVotes[u] > topCount) { topCount = unitVotes[u]; topUnit = u; } });
+    var rawUnit = topUnit;
+    var normTop = normalizeUnitToken(rawUnit);
+    var displayUnit = '';
+    if (KRW_MULT[headerUnit] || KRW_MULT[normTop]) displayUnit = '원';
+    else if (headerUnit === '달러' || normTop === '달러') displayUnit = '달러';
+    else if (headerUnit === '%' || normTop === '%') displayUnit = '%';
+    else if (headerUnit === 'count' || normTop === 'count') displayUnit = 'count';
+
+    var stats = {
+      col: col,
+      name: columnName(matrix, col, headerRowCount),
+      numericCount: values.length,
+      unit: displayUnit,
+      headerUnit: headerUnit,
+      cellUnit: rawUnit,
+      kind: Object.keys(kinds).length && !values.length ? Object.keys(kinds)[0] : 'number',
+      sum: null, avg: null, count: values.length, min: null, max: null
+    };
+    if (values.length) {
+      var sum = 0, min = Infinity, max = -Infinity;
+      for (var j = 0; j < values.length; j++) {
+        sum += values[j];
+        if (values[j] < min) min = values[j];
+        if (values[j] > max) max = values[j];
+      }
+      stats.sum = roundTo(sum, 6);
+      stats.avg = roundTo(sum / values.length, 6);
+      stats.min = min;
+      stats.max = max;
+    }
+    return stats;
+  }
+
+  function analyzeTable(matrix, opts) {
+    opts = opts || {};
+    matrix = matrix || [];
+    var colCount = 0;
+    for (var r = 0; r < matrix.length; r++) colCount = Math.max(colCount, matrix[r].length);
+    var headerRowCount = opts.headerRowCount !== undefined && opts.headerRowCount !== null
+      ? opts.headerRowCount : detectHeaderRowCount(matrix);
+    if (headerRowCount > matrix.length) headerRowCount = matrix.length;
+    var totalRows = opts.totalRows || findTotalRows(matrix, headerRowCount);
+    var totalCols = opts.totalCols || findTotalCols(matrix, headerRowCount);
+    var bodyRows = bodyRowIndexes(matrix, headerRowCount, totalRows);
+    var columns = [];
+    for (var c = 0; c < colCount; c++) {
+      var st = computeColumnStats(matrix, c, headerRowCount, totalRows);
+      var nonEmpty = 0;
+      for (var i = 0; i < bodyRows.length; i++) {
+        var cell = matrix[bodyRows[i]] && matrix[bodyRows[i]][c];
+        if (cell !== null && cell !== undefined && String(cell).trim() !== '') nonEmpty++;
+      }
+      st.nonEmpty = nonEmpty;
+      var n = st.count;
+      var isNumeric = n >= 1 && (n >= 2 || bodyRows.length <= 2) && (nonEmpty === 0 || n / nonEmpty >= 0.5);
+      if (n === 1 && nonEmpty > 2) isNumeric = false;
+      st.isNumeric = isNumeric;
+      columns.push(st);
+    }
+    var numericColumns = columns.filter(function (x) { return x.isNumeric; });
+    return {
+      rowCount: matrix.length, colCount: colCount, headerRowCount: headerRowCount,
+      hasHeader: headerRowCount > 0, bodyRowCount: bodyRows.length,
+      totalRowIndexes: totalRows, totalColIndexes: totalCols, columns: columns, numericColumns: numericColumns
+    };
+  }
+
+  function colHeaderUnits(matrix, colCount, headerRowCount) {
+    var units = [];
+    for (var c = 0; c < colCount; c++) units.push(columnHeaderUnit(matrix, c, headerRowCount));
+    return units;
+  }
+  function numCell(matrix, r, c, headerUnit) { return cellBaseValue(matrix, r, c, headerUnit || ''); }
+  function fmtByHeaderUnit(v, headerUnit) {
+    if (headerUnit && KRW_MULT[headerUnit] && headerUnit !== '원') return formatNumber(v / KRW_MULT[headerUnit]) + headerUnit;
+    if (headerUnit === '달러') return formatNumber(v) + '달러';
+    if (headerUnit === '원') return formatNumber(v) + '원';
+    return formatNumber(v);
+  }
+  function firstLabel(matrix, r) {
+    var row = matrix[r] || [];
+    for (var c = 0; c < Math.min(2, row.length); c++) {
+      var t = String(row[c] == null ? '' : row[c]).trim();
+      if (!t) continue;
+      if (parseNumber(t)) continue;
+      return t;
+    }
+    return '';
+  }
+
+  /* 가로·세로 교차 합계 검산 — 확장 core/analyzer.js crossCheck 와 같은 로직 */
+  function crossCheck(matrix, opts) {
+    opts = opts || {};
+    matrix = matrix || [];
+    var tolerance = opts.tolerance !== undefined ? opts.tolerance : 0.01;
+    var rowCount = matrix.length;
+    var colCount = 0;
+    for (var r = 0; r < rowCount; r++) colCount = Math.max(colCount, matrix[r].length);
+    var headerRowCount = opts.headerRowCount !== undefined && opts.headerRowCount !== null
+      ? opts.headerRowCount : detectHeaderRowCount(matrix);
+    var totalRows = opts.totalRowIndexes || findTotalRows(matrix, headerRowCount).slice();
+    var totalCols = opts.totalColIndexes || findTotalCols(matrix, headerRowCount).slice();
+    var guessed = { rows: [], cols: [] };
+    var headerUnits = colHeaderUnits(matrix, colCount, headerRowCount);
+    function hv(r, c) { return numCell(matrix, r, c, headerUnits[c]); }
+    function isTotalRow(i) { return totalRows.indexOf(i) !== -1; }
+    function isTotalCol(j) { return totalCols.indexOf(j) !== -1; }
+
+    if (!totalRows.length && rowCount > headerRowCount + 1) {
+      var lr = rowCount - 1;
+      var row = matrix[lr] || [];
+      var matched = 0, compared = 0;
+      for (var c = 0; c < colCount; c++) {
+        if (isTotalCol(c)) continue;
+        var declared = hv(lr, c);
+        if (declared === null) continue;
+        var sumAbove = 0, cnt = 0;
+        for (var rr = headerRowCount; rr < lr; rr++) { var v = hv(rr, c); if (v !== null) { sumAbove += v; cnt++; } }
+        if (!cnt) continue;
+        compared++;
+        if (Math.abs(sumAbove - declared) <= Math.max(tolerance, 0.005)) matched++;
+      }
+      var labelEmpty = !String(firstLabel(matrix, lr)).trim();
+      if (compared >= 1 && (matched === compared || (labelEmpty && matched >= Math.ceil(compared / 2)))) {
+        totalRows.push(lr);
+        guessed.rows.push(lr);
+      }
+    }
+    if (!totalCols.length && colCount > 1) {
+      var lc = colCount - 1;
+      var m2 = 0, cmp2 = 0;
+      for (var rr2 = headerRowCount; rr2 < rowCount; rr2++) {
+        if (isTotalRow(rr2)) continue;
+        var dec2 = hv(rr2, lc);
+        if (dec2 === null) continue;
+        var s2 = 0, n2 = 0;
+        for (var cc = 0; cc < lc; cc++) { var v2 = hv(rr2, cc); if (v2 !== null) { s2 += v2; n2++; } }
+        if (!n2) continue;
+        cmp2++;
+        if (Math.abs(s2 - dec2) <= Math.max(tolerance, 0.005)) m2++;
+      }
+      if (cmp2 >= 1 && (m2 === cmp2 || (m2 >= Math.ceil(cmp2 / 2) && cmp2 >= 2))) {
+        totalCols.push(lc);
+        guessed.cols.push(lc);
+      }
+    }
+
+    var dataRows = [];
+    for (var i = headerRowCount; i < rowCount; i++) if (!isTotalRow(i)) dataRows.push(i);
+
+    var mismatches = [];
+    var checked = 0;
+    var checks = [];
+    function eq(a, b) { return Math.abs(a - b) <= Math.max(tolerance, 1e-9); }
+
+    var additiveTotalCols = [];
+    var nonAdditiveTotalCols = [];
+    totalCols.forEach(function (tc) {
+      var compared2 = 0, matched2 = 0;
+      dataRows.forEach(function (rr3) {
+        var declared2 = hv(rr3, tc);
+        if (declared2 === null) return;
+        var s3 = 0, n3 = 0;
+        for (var c3 = 0; c3 < colCount; c3++) {
+          if (c3 === tc || isTotalCol(c3)) continue;
+          var v3 = hv(rr3, c3);
+          if (v3 !== null) { s3 += v3; n3++; }
+        }
+        if (!n3) return;
+        compared2++;
+        if (eq(s3, declared2)) matched2++;
+      });
+      if (compared2 === 0 || matched2 > 0) additiveTotalCols.push(tc);
+      else nonAdditiveTotalCols.push(tc);
+    });
+
+    function colLabel(c) {
+      var parts = [];
+      for (var h = 0; h < headerRowCount; h++) {
+        var t = matrix[h] && matrix[h][c] != null ? String(matrix[h][c]).trim() : '';
+        if (t && parts.indexOf(t) === -1) parts.push(t);
+      }
+      if (parts.length) return parts.join(' ');
+      return '열 ' + String.fromCharCode(65 + (c % 26));
+    }
+    function rowLabel(r) {
+      var l = firstLabel(matrix, r);
+      return l || (r + 1) + '행';
+    }
+    var mismatchRaw = [];
+    function push(kind, r, c, declared, actual) {
+      var hu = headerUnits[c] || '';
+      mismatchRaw.push({ kind: kind, row: r, col: c, declared: declared, actual: actual, headerUnit: hu });
+    }
+
+    totalRows.forEach(function (tr) {
+      for (var c = 0; c < colCount; c++) {
+        if (isTotalCol(c)) continue;
+        var declared = hv(tr, c);
+        if (declared === null) continue;
+        var actual = 0, cnt = 0;
+        dataRows.forEach(function (rr) { var v = hv(rr, c); if (v !== null) { actual += v; cnt++; } });
+        if (!cnt) continue;
+        checked++;
+        var okCol = eq(actual, declared);
+        checks.push({ kind: 'column', row: tr, col: c, rowLabel: rowLabel(tr), colName: colLabel(c), headerUnit: headerUnits[c] || '', declared: roundTo(declared, 6), actual: roundTo(actual, 6), ok: okCol });
+        if (!okCol) push('column', tr, c, declared, actual);
+      }
+    });
+
+    additiveTotalCols.forEach(function (tc) {
+      dataRows.forEach(function (rr) {
+        var declared = hv(rr, tc);
+        if (declared === null) return;
+        var actual = 0, cnt = 0;
+        for (var c = 0; c < colCount; c++) {
+          if (c === tc || isTotalCol(c)) continue;
+          var v = hv(rr, c);
+          if (v !== null) { actual += v; cnt++; }
+        }
+        if (!cnt) return;
+        checked++;
+        var okRow = eq(actual, declared);
+        checks.push({ kind: 'row', row: rr, col: tc, rowLabel: rowLabel(rr), colName: colLabel(tc), headerUnit: headerUnits[tc] || '', declared: roundTo(declared, 6), actual: roundTo(actual, 6), ok: okRow });
+        if (!okRow) push('row', rr, tc, declared, actual);
+      });
+    });
+
+    totalRows.forEach(function (tr) {
+      additiveTotalCols.forEach(function (tc) {
+        var declared = hv(tr, tc);
+        if (declared === null) return;
+        var actual = 0, cnt = 0;
+        dataRows.forEach(function (rr) {
+          for (var c = 0; c < colCount; c++) {
+            if (isTotalCol(c)) continue;
+            var v = hv(rr, c);
+            if (v !== null) { actual += v; cnt++; }
+          }
+        });
+        if (!cnt) return;
+        checked++;
+        var okGrand = eq(actual, declared);
+        checks.push({ kind: 'grand', row: tr, col: tc, rowLabel: rowLabel(tr), colName: colLabel(tc), headerUnit: headerUnits[tc] || '', declared: roundTo(declared, 6), actual: roundTo(actual, 6), ok: okGrand });
+        if (!okGrand) push('grand', tr, tc, declared, actual);
+      });
+    });
+
+    mismatchRaw.forEach(function (raw) {
+      var hu = raw.headerUnit;
+      var diffTxt = fmtByHeaderUnit(Math.abs(raw.actual - raw.declared), hu) + ' 차이';
+      var declTxt = fmtByHeaderUnit(raw.declared, hu);
+      var actTxt = fmtByHeaderUnit(raw.actual, hu);
+      var msg;
+      if (raw.kind === 'column') msg = '[' + colLabel(raw.col) + '] 세로 합이 ' + diffTxt + ' — 표기 합계 ' + declTxt + ' vs 실제 합 ' + actTxt;
+      else if (raw.kind === 'row') msg = '[' + rowLabel(raw.row) + '] 가로 합이 ' + diffTxt + ' — 표기 합계 ' + declTxt + ' vs 실제 합 ' + actTxt;
+      else msg = '[총합계] ' + diffTxt + ' — 표기 ' + declTxt + ' vs 실제 합 ' + actTxt;
+      mismatches.push({
+        kind: raw.kind, row: raw.row, col: raw.col, rowLabel: rowLabel(raw.row), colName: colLabel(raw.col),
+        declared: roundTo(raw.declared, 6), actual: roundTo(raw.actual, 6), diff: roundTo(raw.actual - raw.declared, 6),
+        headerUnit: hu, message: msg
+      });
+    });
+
+    var note = '';
+    if (!totalRows.length && !totalCols.length) {
+      note = '합계·총계 행/열을 찾지 못해 검산할 대조값이 없습니다. (표에 "합계" 행이나 "합계" 열이 있어야 대조할 수 있어요)';
+    } else if (!checked) {
+      note = '합계 행·열은 찾았지만 숫자 셀이 없어 비교할 항목이 없습니다.';
+    } else if (nonAdditiveTotalCols.length) {
+      note = '합계 열이 가로 합 방식이 아니어서(수량×단가 등) 가로 검산은 건너뛰고 세로 합만 검산했습니다.';
+    }
+    return {
+      ok: mismatches.length === 0, checked: checked, checks: checks, mismatches: mismatches,
+      totalRowIndexes: totalRows, totalColIndexes: totalCols,
+      additiveTotalColIndexes: additiveTotalCols, nonAdditiveTotalColIndexes: nonAdditiveTotalCols,
+      guessed: guessed, headerRowCount: headerRowCount, tolerance: tolerance, note: note
+    };
+  }
+
+  /* ---------------------------------------------------------------- 붙여넣기 파서 */
+  function parseCSVLine(line) {
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      if (q) {
+        if (ch === '"') {
+          if (line.charAt(i + 1) === '"') { cur += '"'; i++; }
+          else q = false;
+        } else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out;
+  }
+  function parsePasted(text) {
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+    return lines.map(function (line) {
+      if (line.indexOf('\t') >= 0) return line.split('\t');
+      if (line.indexOf(',') >= 0) return parseCSVLine(line);
+      return line.trim() === '' ? [''] : line.trim().split(/\s+/);
+    });
+  }
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------------------------------------------------------------- ① 금액 변환 */
+  var amtInput = document.getElementById('amtInput');
+  var amtPlain = document.getElementById('amtPlain');
+  var amtFormal = document.getElementById('amtFormal');
+  var amtNote = document.getElementById('amtNote');
+  var amtCopy = document.getElementById('amtCopy');
+  var lastFormal = '';
+
+  function renderAmount() {
+    var v = amtInput.value;
+    var ko = toKoreanAmount(v);
+    if (ko) {
+      amtPlain.textContent = ko;
+      lastFormal = toKoreanAmount(v, { formal: true });
+      amtFormal.textContent = lastFormal;
+      amtCopy.disabled = false;
+      var n = parseNumberValue(v);
+      amtNote.textContent = (n < 0 ? '음수 금액(△·괄호)은 "마이너스"로 표기합니다. ' : '') +
+        '확장 팝업의 ‘숫자 → 한글 금액’과 같은 변환 결과입니다. 예: 360,000 → 일금 삼십육만 원정';
+    } else {
+      lastFormal = '';
+      amtPlain.textContent = '—';
+      amtFormal.textContent = '—';
+      amtCopy.disabled = true;
+      amtNote.textContent = v.trim() ? '숫자(금액)로 읽을 수 없어요. 예: 12,340,000 · 1,234,000원 · 3천만원' : '금액을 입력하면 한글 금액으로 바꿔 드려요. 예: 12,340,000';
+    }
+  }
+  amtInput.addEventListener('input', renderAmount);
+  amtCopy.addEventListener('click', function () {
+    if (!lastFormal) return;
+    var done = function () { var t = amtCopy.textContent; amtCopy.textContent = '복사됨!'; setTimeout(function () { amtCopy.textContent = t; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastFormal).then(done, function () { fallbackCopy(lastFormal); done(); });
+    } else { fallbackCopy(lastFormal); done(); }
+  });
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------------- ② 표 합계·교차 검산 */
+  var tblInput = document.getElementById('tblInput');
+  var tblOut = document.getElementById('tblOut');
+  var EXAMPLE = '항목\t1분기\t2분기\t행 합계\n인건비\t12,000,000\t11,500,000\t23,500,000\n외주비\t4,200,000\t4,200,000\t8,400,000\n운영비\t1,800,000\t1,650,000\t3,550,000\n합계\t18,000,000\t17,350,000\t35,350,000';
+
+  function runTable() {
+    var text = tblInput.value;
+    if (!text.trim()) { tblOut.innerHTML = '<p class="note" style="margin:6px 0 0">표를 붙여넣고 [검산하기]를 눌러 주세요. Excel에서 복사한 셀(탭 구분)·CSV(쉼표)·공백 구분 줄을 모두 읽습니다.</p>'; return; }
+    var matrix = trimMatrix(parsePasted(text));
+    if (!matrix.length || !matrix[0].length) { tblOut.innerHTML = '<p class="note">표를 읽지 못했습니다.</p>'; return; }
+    if (matrix.length > 200 || matrix[0].length > 40) { tblOut.innerHTML = '<p class="note">한 번에 200행 × 40열까지 검산할 수 있습니다. 나눠서 붙여넣어 주세요.</p>'; return; }
+
+    var headerRowCount = detectHeaderRowCount(matrix);
+    var report = crossCheck(matrix, { headerRowCount: headerRowCount });
+    var analysis = analyzeTable(matrix, { headerRowCount: headerRowCount, totalRows: report.totalRowIndexes, totalCols: report.totalColIndexes });
+
+    var html = '';
+    var hasTotals = report.totalRowIndexes.length > 0 || report.totalColIndexes.length > 0;
+    if (hasTotals && report.checked > 0) {
+      if (report.mismatches.length) {
+        html += '<div class="sum bad">합계 불일치 ' + report.mismatches.length + '건 발견! (검산 ' + report.checked + '개 항목)</div>';
+        html += '<ul class="mis">' + report.mismatches.map(function (m) { return '<li>' + esc(m.message) + '</li>'; }).join('') + '</ul>';
+      } else {
+        html += '<div class="sum ok">✓ 검산 ' + report.checked + '개 항목 모두 합계가 일치합니다.</div>';
+      }
+      if (report.note) html += '<p class="note" style="margin:6px 0 0">' + esc(report.note) + '</p>';
+
+      html += '<table class="res-t"><thead><tr><th>구분</th><th>위치</th><th>표기 합계</th><th>실제 합</th><th>판정</th></tr></thead><tbody>';
+      report.checks.forEach(function (c) {
+        var kind = c.kind === 'column' ? '세로 합계' : (c.kind === 'row' ? '가로 합계' : '총합계');
+        var where = c.kind === 'column' ? ('[' + c.colName + '] 열') : (c.kind === 'row' ? ('[' + c.rowLabel + '] 행') : '[총합계]');
+        html += '<tr><td>' + esc(kind) + '</td><td>' + esc(where) + '</td><td>' + esc(fmtByHeaderUnit(c.declared, c.headerUnit)) + '</td><td>' + esc(fmtByHeaderUnit(c.actual, c.headerUnit)) + '</td><td class="' + (c.ok ? 'yes' : 'no') + '">' + (c.ok ? '✓ 일치' : '불일치') + '</td></tr>';
+      });
+      html += '</tbody></table>';
+    } else {
+      html += '<p class="note" style="margin:6px 0 0">' + esc(report.note || '합계 라벨이 붙은 행·열이 없어 교차 검산은 건너뛰고 열별 합계만 계산했습니다.') + '</p>';
+    }
+
+    if (analysis.numericColumns.length) {
+      html += '<table class="res-t" style="margin-top:10px"><thead><tr><th>숫자 열</th><th>합계</th><th>평균</th><th>개수</th><th>최소 ~ 최대</th></tr></thead><tbody>';
+      analysis.numericColumns.forEach(function (c) {
+        html += '<tr><td>' + esc(c.name) + '</td><td><b>' + esc(formatWithUnit(c.sum, c.unit)) + '</b></td><td>' + esc(formatWithUnit(c.avg, c.unit)) + '</td><td>' + esc(c.count) + '</td><td>' + esc(formatWithUnit(c.min, c.unit)) + ' ~ ' + esc(formatWithUnit(c.max, c.unit)) + '</td></tr>';
+      });
+      html += '</tbody></table>';
+    } else if (hasTotals) {
+      html += '<p class="note" style="margin-top:8px">숫자로 읽히는 열이 없습니다.</p>';
+    }
+    html += '<p class="note" style="margin:8px 0 0">붙여넣은 표는 이 브라우저 안에서만 계산했고 어디에도 저장·전송되지 않습니다.</p>';
+    tblOut.innerHTML = html;
+  }
+
+  document.getElementById('tblRun').addEventListener('click', runTable);
+  document.getElementById('tblExample').addEventListener('click', function () { tblInput.value = EXAMPLE; runTable(); });
+  document.getElementById('tblClear').addEventListener('click', function () { tblInput.value = ''; runTable(); tblInput.focus(); });
+
+  renderAmount();
+  runTable();
+})();
+</script>
 </body>
 </html>
