@@ -111,7 +111,8 @@
   .res .sum.ok { color: var(--ok); }
   .res ul.mis { margin: 6px 0 0; padding-left: 18px; }
   .res ul.mis li { color: var(--bad); font-weight: 600; font-size: 13.5px; }
-  table.res-t { width:100%; border-collapse:collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.res-t { width:100%; border-collapse:collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   table.res-t th, table.res-t td { border:1px solid var(--line); padding: 5px 7px; text-align:right; }
   table.res-t th { background: var(--soft); font-weight: 600; }
   table.res-t th:first-child, table.res-t td:first-child { text-align:left; }
@@ -1182,23 +1183,23 @@
       }
       if (report.note) html += '<p class="note" style="margin:6px 0 0">' + esc(report.note) + '</p>';
 
-      html += '<table class="res-t"><thead><tr><th>구분</th><th>위치</th><th>표기 합계</th><th>실제 합</th><th>판정</th></tr></thead><tbody>';
+      html += '<div class="tbl-scroll"><table class="res-t"><thead><tr><th>구분</th><th>위치</th><th>표기 합계</th><th>실제 합</th><th>판정</th></tr></thead><tbody>';
       report.checks.forEach(function (c) {
         var kind = c.kind === 'column' ? '세로 합계' : (c.kind === 'row' ? '가로 합계' : '총합계');
         var where = c.kind === 'column' ? ('[' + c.colName + '] 열') : (c.kind === 'row' ? ('[' + c.rowLabel + '] 행') : '[총합계]');
         html += '<tr><td>' + esc(kind) + '</td><td>' + esc(where) + '</td><td>' + esc(fmtByHeaderUnit(c.declared, c.headerUnit)) + '</td><td>' + esc(fmtByHeaderUnit(c.actual, c.headerUnit)) + '</td><td class="' + (c.ok ? 'yes' : 'no') + '">' + (c.ok ? '✓ 일치' : '불일치') + '</td></tr>';
       });
-      html += '</tbody></table>';
+      html += '</tbody></table></div>';
     } else {
       html += '<p class="note" style="margin:6px 0 0">' + esc(report.note || '합계 라벨이 붙은 행·열이 없어 교차 검산은 건너뛰고 열별 합계만 계산했습니다.') + '</p>';
     }
 
     if (analysis.numericColumns.length) {
-      html += '<table class="res-t" style="margin-top:10px"><thead><tr><th>숫자 열</th><th>합계</th><th>평균</th><th>개수</th><th>최소 ~ 최대</th></tr></thead><tbody>';
+      html += '<div class="tbl-scroll"><table class="res-t" style="margin-top:10px"><thead><tr><th>숫자 열</th><th>합계</th><th>평균</th><th>개수</th><th>최소 ~ 최대</th></tr></thead><tbody>';
       analysis.numericColumns.forEach(function (c) {
         html += '<tr><td>' + esc(c.name) + '</td><td><b>' + esc(formatWithUnit(c.sum, c.unit)) + '</b></td><td>' + esc(formatWithUnit(c.avg, c.unit)) + '</td><td>' + esc(c.count) + '</td><td>' + esc(formatWithUnit(c.min, c.unit)) + ' ~ ' + esc(formatWithUnit(c.max, c.unit)) + '</td></tr>';
       });
-      html += '</tbody></table>';
+      html += '</tbody></table></div>';
     } else if (hasTotals) {
       html += '<p class="note" style="margin-top:8px">숫자로 읽히는 열이 없습니다.</p>';
     }
