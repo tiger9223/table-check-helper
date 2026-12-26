@@ -101,6 +101,11 @@
   .amt-line > div { min-width: 0; flex: 1 1 200px; }
   .amt-line + .amt-line { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
   .cta-card p:first-child { margin-top: 0; }
+  .bridge-cta { margin-top: 12px; border:1.5px solid var(--accent); border-radius:12px; background:var(--card); padding: 12px 14px; }
+  .bridge-cta .bt { margin:0 0 4px; font-size:14.5px; font-weight:800; line-height:1.45; }
+  .bridge-cta .bd { margin:0; font-size:13px; color:var(--muted); line-height:1.65; }
+  .bridge-cta .links { margin-top:8px; gap:8px; }
+  .bridge-cta .btn { padding: 9px 12px; font-size: 13.5px; }
   .kv { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
   .kv div { background: var(--bg); border:1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: center; }
   .kv .h { font-size: 18px; font-weight: 800; }
@@ -258,6 +263,14 @@
             <button type="button" class="btn sec sm" id="copyHanjaFormal">복사</button>
           </div>
         </div>
+        <div class="bridge-cta" id="bridge-num">
+          <p class="bt">금액 변환 후 표 합계·가로세로 교차 검산까지 한 번에 확인하기</p>
+          <p class="bd">금액이 여러 줄인 견적서·예산표는 <b>무료 웹 표 검산 도구</b>에 붙여넣어 합계와 가로·세로 교차 검산을 바로 확인하세요. 페이지 표를 자동으로 읽어 검산하려면 <b>표 검산 도우미 PRO($7 · 1회 구매·평생)</b> — 가로·세로 교차 검산과 불일치 칸 하이라이트, 원화 단위 정규화, 전체 표 일괄 CSV/JSON 내보내기.</p>
+          <div class="links">
+            <a class="btn sm" href="table-cross-check.html#tool">무료 웹 표 검산 도구 바로 쓰기</a>
+            <a class="btn sec sm" href="https://clscjr.gumroad.com/l/table-check-helper-pro">표 검산 도우미 PRO ($7) 보기</a>
+          </div>
+        </div>
         <p class="note" id="numNote" style="margin:8px 0 0"></p>
       </div>
 
@@ -292,6 +305,14 @@
               <div class="k">한글로 다시 읽으면</div>
               <div class="v" id="koEcho">—</div>
             </div>
+          </div>
+        </div>
+        <div class="bridge-cta" id="bridge-ko">
+          <p class="bt">금액 변환 후 표 합계·가로세로 교차 검산까지 한 번에 확인하기</p>
+          <p class="bd">되돌린 숫자를 표에 넣었다면 <b>무료 웹 표 검산 도구</b>에서 합계·교차 검산을 설치 없이 바로 해 보세요. 페이지 표를 자동으로 검산하려면 <b>표 검산 도우미 PRO($7 · 1회 구매·평생)</b> — 가로·세로 교차 검산과 불일치 칸 하이라이트, 원화 단위 정규화, 전체 표 일괄 CSV/JSON 내보내기.</p>
+          <div class="links">
+            <a class="btn sm" href="table-cross-check.html#tool">무료 웹 표 검산 도구 바로 쓰기</a>
+            <a class="btn sec sm" href="https://clscjr.gumroad.com/l/table-check-helper-pro">표 검산 도우미 PRO ($7) 보기</a>
           </div>
         </div>
         <p class="note" id="koNote" style="margin:8px 0 0"></p>
@@ -419,7 +440,7 @@
         <a class="btn sec" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
         <a class="btn sec" href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-firefox.zip">Firefox 140+용 zip (v1.0.2)</a>
       </div>
-      <p class="note" style="margin-top:12px">Chrome 웹 스토어는 v1.0.2 심사 중(2026-12-25 제출)입니다. Firefox 140+는 AMO 심사 중이라 승인 전에는 zip의 압축을 풀어 <code>about:debugging</code> → ‘임시적인 부가기능 로드’로 설치합니다. 확장의 교차 검산·단위 정규화·일괄 내보내기는 무료 체험 3회 뒤 PRO($7, 1회 구매·평생)로 열리고, 이 페이지의 한글 금액 변환과 무료 웹 도구는 설치 없이 무료입니다.</p>
+      <p class="note" style="margin-top:12px"><b>Chrome 웹 스토어 심사 중(2026-12-25 제출)</b>입니다 — <b>현재 Edge·Firefox 즉시 설치 가능 / 웹 무료 도구 바로 사용</b>. Firefox 140+는 AMO 심사 중이라 승인 전에는 zip의 압축을 풀어 <code>about:debugging</code> → ‘임시적인 부가기능 로드’로 설치합니다. 확장의 교차 검산·단위 정규화·일괄 내보내기는 무료 체험 3회 뒤 PRO($7, 1회 구매·평생)로 열리고, 이 페이지의 한글 금액 변환과 무료 웹 도구는 설치 없이 무료입니다.</p>
       <p class="note" style="margin:8px 0 0"><b>더 보기</b>: <a href="https://tiger9223.github.io/date-check-helper/civil-deadline.html">날짜·기한 검산 도우미 — 민법 초일 불산입 기한 만료일 계산기</a> · <a href="https://tiger9223.github.io/fixed-cost-2027/">2027 고정비·생활비 누수 진단기</a> · <a href="https://tiger9223.github.io/">전체 도구 안내</a> · <a href="https://github.com/tiger9223/table-check-helper">GitHub 저장소</a></p>
     </div>
   </section>
