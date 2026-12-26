@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글 금액 변환기 — 숫자 ↔ 한글·한자 금액(일금…원정) 무료 변환 | 표 검산 도우미</title>
+<meta name="description" content="숫자 금액을 한글 금액·공문용 '일금 … 원정'·한자 금액(갖은자)으로 즉시 변환하고, 한글 금액을 넣으면 숫자(123,456,789)로 되돌려 주는 무료 웹 변환기. 설치·가입 없이 바로, 입력한 금액은 브라우저 안에서만 처리합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tiger9223.github.io/table-check-helper/korean-amount-converter.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3E%ED%91%9C%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="표 검산 도우미">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="한글 금액 변환기 — 숫자 ↔ 한글·한자 금액(일금…원정) 무료 변환">
+<meta property="og:description" content="12,340,000 → 일천이백삼십사만 원 · 일금 일천이백삼십사만 원정 · 壹仟貳百參拾肆萬圓. 한글 금액을 넣으면 숫자로 되돌려 주는 무료 웹 변환기. 입력한 금액은 브라우저 안에서만 처리.">
+<meta property="og:url" content="https://tiger9223.github.io/table-check-helper/korean-amount-converter.html">
+<meta property="og:image" content="https://tiger9223.github.io/table-check-helper/og-korean-amount.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한글 금액 변환기 — 숫자 ↔ 한글·한자 금액(일금…원정) 무료 변환">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="한글 금액 변환기 — 숫자 ↔ 한글·한자 금액(일금…원정) 무료 변환">
+<meta name="twitter:description" content="숫자 금액을 한글·공문용 '일금 … 원정'·한자 금액으로, 한글 금액을 숫자로. 설치 없이 바로 쓰는 무료 웹 변환기.">
+<meta name="twitter:image" content="https://tiger9223.github.io/table-check-helper/og-korean-amount.png">
+<style>
+  :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --fg:#0f172a; --muted:#5b6b82; --line:#e2e8f0; --accent:#2563eb; --accent2:#0ea5e9; --soft:#eff6ff; --bad:#dc2626; --badbg:#fee2e2; --ok:#15803d; --okbg:#dcfce7; --codebg:#f1f5f9; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1220; --card:#111a2e; --fg:#e2e8f0; --muted:#94a3b8; --line:#24324a; --accent:#60a5fa; --accent2:#38bdf8; --soft:#13213a; --bad:#f87171; --badbg:#3b1518; --ok:#4ade80; --okbg:#10301d; --codebg:#1a2740; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; line-height:1.7; word-break:keep-all; }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+  header.site { border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:5; }
+  header.site .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; color:var(--fg); white-space:nowrap; flex:0 0 auto; }
+  .brand .mark { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0ea5e9); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; }
+  nav.top { display:flex; align-items:center; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+  nav.top::-webkit-scrollbar { display:none; }
+  nav.top a { text-decoration:none; color:var(--muted); font-size:14px; margin-left:14px; flex:0 0 auto; }
+  nav.top a:hover { color:var(--accent); }
+  main { padding-bottom: 56px; }
+  .hero { padding: 30px 0 14px; }
+  .eyebrow { display:inline-block; font-size:13px; font-weight:700; color:var(--accent); background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:3px 12px; margin-bottom:12px; }
+  h1 { font-size: clamp(25px, 4.4vw, 38px); line-height:1.28; margin: 0 0 12px; letter-spacing:-.02em; }
+  h1 .hl { color: var(--accent); }
+  .lead { font-size: 16.5px; color: var(--muted); margin: 0 0 16px; max-width: 780px; }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; margin: 6px 0 10px; }
+  .btn { display:inline-block; padding: 12px 18px; border-radius:12px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:15px; border:1px solid transparent; cursor:pointer; font-family:inherit; }
+  .btn.sec { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  .btn.ghost { background:transparent; color:var(--muted); border:1px dashed var(--line); font-weight:600; }
+  .btn.sm { padding: 7px 12px; border-radius:9px; font-size: 13.5px; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .note { font-size: 13px; color: var(--muted); }
+  section { margin-top: 30px; }
+  h2 { font-size: clamp(20px, 3vw, 26px); margin: 0 0 12px; letter-spacing:-.01em; }
+  h3 { font-size: 17px; margin: 0 0 8px; }
+  p, li { font-size: 15.5px; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding: 20px 22px; }
+  .card p:last-child, .card ul:last-child { margin-bottom:0; }
+  .tag { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.02em; border-radius:6px; padding:1px 7px; margin-right:4px; vertical-align:1px; }
+  .tag.free { background:var(--okbg); color:var(--ok); }
+  .tag.pro { background:var(--soft); color:var(--accent); }
+  table.cmp { width:100%; border-collapse:collapse; margin-top:10px; font-size:14.5px; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  table.cmp th, table.cmp td { padding: 10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  table.cmp th { background: var(--soft); font-size:13.5px; }
+  table.cmp tr:last-child td { border-bottom:none; }
+  table.cmp.ex { table-layout: fixed; min-width: 540px; }
+  table.cmp.ex td, table.cmp.ex th { white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
+  table.cmp.ex .formline { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  table.cmp.ex .hanja { font-family: "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", "AppleMyungjo", serif; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  code { background: var(--codebg); border-radius:5px; padding: 1px 6px; font-size: .92em; }
+  .steps { counter-reset: s; list-style:none; padding:0; margin: 10px 0 0; display:grid; gap:10px; }
+  .steps li { counter-increment: s; background:var(--card); border:1px solid var(--line); border-radius:12px; padding: 14px 16px 14px 52px; position:relative; }
+  .steps li::before { content: counter(s); position:absolute; left:14px; top:13px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; }
+  details.faq { background:var(--card); border:1px solid var(--line); border-radius:12px; padding: 12px 16px; margin-top: 8px; }
+  details.faq summary { cursor:pointer; font-weight:700; font-size:15.5px; }
+  details.faq p { margin: 8px 0 2px; color: var(--fg); }
+  footer.site { border-top:1px solid var(--line); margin-top: 34px; padding: 22px 0 34px; color:var(--muted); font-size: 13px; }
+  footer.site a { color: var(--muted); margin-right: 12px; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .local-badge { display:inline-block; font-size: 12.5px; font-weight: 700; color: var(--ok); background: var(--okbg); border-radius: 8px; padding: 2px 10px; margin-bottom: 8px; vertical-align: 3px; }
+  /* 웹 무료 도구 */
+  .tool { background:var(--card); border:1px solid var(--line); border-radius:14px; padding: 18px 20px; }
+  .tool h3 { margin-bottom: 4px; }
+  .tool .tag { vertical-align: 2px; }
+  .tool label { display:block; font-size:13px; color:var(--muted); font-weight:600; margin: 10px 0 4px; }
+  .tool input[type=text], .tool textarea, .tool select, .tool input[type=number] { width:100%; padding: 10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--fg); font-family:inherit; font-size:15px; }
+  .tool .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+  .tool .row > * { flex: 0 0 auto; }
+  .ex-label { font-size:12.5px; color:var(--muted); font-weight:600; margin-right: 2px; }
+  .chip { display:inline-block; padding: 5px 11px; border-radius: 999px; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .amt-out { margin-top: 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); padding: 12px 14px; }
+  .amt-out .k { font-size:12.5px; color:var(--muted); font-weight:600; }
+  .amt-out .v { font-size: 18px; font-weight:800; letter-spacing:-.01em; overflow-wrap:anywhere; line-height:1.45; }
+  .amt-out .v.hanja { font-family: "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", "AppleMyungjo", serif; letter-spacing:.01em; }
+  .amt-line { display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; }
+  .amt-line > div { min-width: 0; flex: 1 1 200px; }
+  .amt-line + .amt-line { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .cta-card p:first-child { margin-top: 0; }
+  .kv { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+  .kv div { background: var(--bg); border:1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: center; }
+  .kv .h { font-size: 18px; font-weight: 800; }
+  .kv .w { font-size: 12px; color: var(--muted); }
+  @media (max-width: 640px) {
+    nav.top a { margin-left: 9px; font-size: 13px; }
+    .amt-out .v { font-size: 16px; }
+    .tool { padding: 16px 16px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "한글 금액 변환기",
+      "alternateName": "Korean Amount Converter",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "모든 웹 브라우저 (PC·모바일)",
+      "url": "https://tiger9223.github.io/table-check-helper/korean-amount-converter.html",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "숫자 금액을 한글 금액·공문용 '일금 … 원정'·금융용 한자 금액(갖은자)으로 즉시 변환하고, 한글·한자 금액을 숫자로 되돌려 주는 무료 웹 변환기. 모든 계산은 브라우저 안에서 처리한다.",
+      "offers": { "@type": "Offer", "name": "무료 웹 도구", "price": "0", "priceCurrency": "KRW" },
+      "isPartOf": { "@type": "WebSite", "name": "표 검산 도우미", "url": "https://tiger9223.github.io/table-check-helper/" },
+      "publisher": { "@type": "Organization", "name": "tiger9223", "url": "https://github.com/tiger9223/table-check-helper" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "표 검산 도우미", "item": "https://tiger9223.github.io/table-check-helper/" },
+        { "@type": "ListItem", "position": 2, "name": "한글 금액 변환기", "item": "https://tiger9223.github.io/table-check-helper/korean-amount-converter.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "한글 금액 변환은 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "위의 '숫자 → 한글·한자 금액' 칸에 금액을 입력하면(예: 12,340,000) 한글 금액 '일천이백삼십사만 원', 공문·계약서용 '일금 일천이백삼십사만 원정', 한자 금액 '壹仟貳百參拾肆萬圓'이 바로 나옵니다. 설치나 회원가입 없이 쓸 수 있으며, 입력한 금액은 브라우저 안에서만 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "'일금 … 원정' 표기는 언제 쓰나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "'일금 … 원정'은 공문·기안문·계약서·영수증처럼 금액을 한글로 적어 위변조를 막는 문서에 씁니다. 이 도구는 123,456,789를 '일금 일억 이천삼백사십오만 육천칠백팔십구 원정' 형태로 바꿔 복사할 수 있게 해 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한자 금액은 어떤 한자로 표기하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "획을 더해 위변조를 어렵게 만든 갖은자로 표기합니다. 숫자는 壹·貳·參·肆·伍·陸·柒·捌·玖, 자릿수는 拾·百·仟·萬·億·兆·京을 쓰고 0은 零으로 씁니다. 예: 123,456,789 → 壹億貳仟參百肆拾伍萬陸仟柒百捌拾玖圓, 공문용은 一金 壹億貳仟參百肆拾伍萬陸仟柒百捌拾玖圓整입니다. 문서에 따라 四·六·七·八·九나 阡을 쓰기도 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한글 금액을 숫자로 되돌릴 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. '한글 금액 → 숫자' 칸에 '일금 일억 이천삼백사십오만 육천칠백팔십구 원정'처럼 붙여 넣으면 쉼표 있는 숫자(123,456,789)와 쉼표 없는 숫자(123456789)를 보여 줍니다. '일금', '원정', 띄어쓰기, 쉼표는 있어도 없어도 되고, 한자 금액(갖은자)도 숫자로 되돌릴 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "만원 단위나 쉼표·공백이 있어도 변환되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. '3,500만원'은 35,000,000원(삼천오백만 원)으로, '12,340,000원'이나 '12 340 000'처럼 원 표기·쉼표·공백이 섞여도 같은 금액으로 읽습니다. 소수점이 있는 금액과 음수는 변환하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어디까지 변환할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "0원부터 99,999,999,999,999,999,999원(9,999경…)까지 만·억·조·경 단위를 지원합니다. 예를 들어 1,000,000,000,000은 '일조 원', 10,000,000,000,000,000은 '일경 원'입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 금액이 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 숫자·한글 금액 변환과 복사는 모두 브라우저 안에서만 처리하며 입력한 금액을 어떤 서버로도 보내지 않습니다. 이 안내 페이지의 방문 통계만 쿠키리스로 별도 집계됩니다(개인정보처리방침 5항)." }
+        },
+        {
+          "@type": "Question",
+          "name": "무료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 이 페이지의 한글 금액 변환기와 표 검산 도우미의 무료 웹 도구는 설치·결제 없이 무료입니다. 브라우저 확장의 교차 검산·단위 정규화·일괄 내보내기 같은 PRO 기능만 무료 체험 3회 뒤 Gumroad 라이선스($7, 1회 구매·평생)로 열립니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark">표</span>표 검산 도우미</a>
+    <nav class="top">
+      <a href="#tool">바로 변환</a>
+      <a href="#examples">예시</a>
+      <a href="#hanja">한자 표기</a>
+      <a href="#how">사용법</a>
+      <a href="#faq">FAQ</a>
+      <a href="table-cross-check.html">표 검산</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">무료 한글 금액 변환기 · 숫자 ↔ 한글·한자 · 계약서·세금계산서·견적서</span>
+    <h1>한글 금액 변환 — 숫자를 <span class="hl">“일금 … 원정”</span>·한자로, 한글을 숫자로</h1>
+    <p class="lead"><b>12,340,000</b>을 넣으면 <b>일천이백삼십사만 원</b>, 공문·계약서용 <b>일금 일천이백삼십사만 원정</b>, 한자 금액 <b>壹仟貳百參拾肆萬圓</b>으로 바로 바꿔 줍니다. 반대로 <b>일억 이천삼백사십오만 육천칠백팔십구 원</b>처럼 한글로 적힌 금액을 넣으면 <b>123,456,789</b>로 되돌려 줍니다. 설치·회원가입 없이 지금 바로 쓰고, <b>입력한 금액은 브라우저 안에서만</b> 처리합니다.</p>
+    <div class="cta">
+      <a class="btn sm" href="#tool">바로 변환하기 ↓</a>
+    </div>
+  </div>
+
+  <section id="tool">
+    <h2>바로 쓰는 무료 한글 금액 변환기 <span class="local-badge">100% 브라우저 로컬 처리</span></h2>
+    <p class="note" style="margin-top:-4px">설치 없이 지금 쓸 수 있습니다. 입력한 금액은 <b>서버로 전송되지 않고 이 브라우저 안에서만</b> 변환합니다.</p>
+    <div class="grid2" style="margin-top:12px">
+
+      <div class="tool" id="tool-num">
+        <h3><span class="tag free">무료</span> ① 숫자 → 한글·한자 금액</h3>
+        <p class="note" style="margin:2px 0 0">금액을 넣으면 한글 금액·공문용 <code>일금 … 원정</code>·한자 금액이 입력하는 즉시 나옵니다.</p>
+        <label for="numInput">금액 (원) — 쉼표·공백·‘만원’ 단위 허용</label>
+        <input id="numInput" type="text" inputmode="numeric" autocomplete="off" value="123,456,789" placeholder="예: 12,340,000 · 3,500만원">
+        <div class="row" role="group" aria-label="자주 쓰는 예시">
+          <span class="ex-label">자주 쓰는 예시</span>
+          <button type="button" class="chip ex-btn" data-amount="2,450,000">견적서 · 2,450,000원</button>
+          <button type="button" class="chip ex-btn" data-amount="11,000,000">세금계산서 · 11,000,000원</button>
+          <button type="button" class="chip ex-btn" data-amount="123,456,789">계약서 · 123,456,789원</button>
+          <button type="button" class="chip ex-btn" data-amount="3,500만원">만원 단위 · 3,500만원</button>
+        </div>
+        <div class="amt-out" aria-live="polite">
+          <div class="amt-line">
+            <div>
+              <div class="k">한글 금액</div>
+              <div class="v" id="koPlain">—</div>
+            </div>
+            <button type="button" class="btn sec sm" id="copyKoPlain">복사</button>
+          </div>
+          <div class="amt-line">
+            <div>
+              <div class="k">공문·계약서용 (일금 … 원정)</div>
+              <div class="v" id="koFormal">—</div>
+            </div>
+            <button type="button" class="btn sec sm" id="copyKoFormal">복사</button>
+          </div>
+          <div class="amt-line">
+            <div>
+              <div class="k">한자 금액 (갖은자)</div>
+              <div class="v hanja" id="hanjaPlain">—</div>
+            </div>
+            <button type="button" class="btn sec sm" id="copyHanjaPlain">복사</button>
+          </div>
+          <div class="amt-line">
+            <div>
+              <div class="k">한자 공문용 (一金 … 圓整)</div>
+              <div class="v hanja" id="hanjaFormal">—</div>
+            </div>
+            <button type="button" class="btn sec sm" id="copyHanjaFormal">복사</button>
+          </div>
+        </div>
+        <p class="note" id="numNote" style="margin:8px 0 0"></p>
+      </div>
+
+      <div class="tool" id="tool-ko">
+        <h3><span class="tag free">무료</span> ② 한글 금액 → 숫자</h3>
+        <p class="note" style="margin:2px 0 0">한글 금액을 붙여넣으면 숫자로 되돌립니다. <code>일금</code>·<code>원정</code>·띄어쓰기는 있어도 없어도 되고, 한자 금액(갖은자)도 읽습니다.</p>
+        <label for="koInput">한글 금액</label>
+        <input id="koInput" type="text" autocomplete="off" value="일금 일억 이천삼백사십오만 육천칠백팔십구 원정" placeholder="예: 삼십육만 원 · 일금 일천이백삼십사만 원정">
+        <div class="row" role="group" aria-label="한글 금액 예시">
+          <span class="ex-label">예시</span>
+          <button type="button" class="chip ko-ex-btn" data-korean="일금 일억 이천삼백사십오만 육천칠백팔십구 원정">일금 일억 … 원정</button>
+          <button type="button" class="chip ko-ex-btn" data-korean="일천이백삼십사만 원">일천이백삼십사만 원</button>
+          <button type="button" class="chip ko-ex-btn" data-korean="삼십육만 원">삼십육만 원</button>
+        </div>
+        <div class="amt-out" aria-live="polite">
+          <div class="amt-line">
+            <div>
+              <div class="k">숫자 (쉼표)</div>
+              <div class="v" id="numComma">—</div>
+            </div>
+            <button type="button" class="btn sec sm" id="copyNumComma">복사</button>
+          </div>
+          <div class="amt-line">
+            <div>
+              <div class="k">숫자 (쉼표 없음)</div>
+              <div class="v" id="numRaw">—</div>
+            </div>
+            <button type="button" class="btn sec sm" id="copyNumRaw">복사</button>
+          </div>
+          <div class="amt-line">
+            <div>
+              <div class="k">한글로 다시 읽으면</div>
+              <div class="v" id="koEcho">—</div>
+            </div>
+          </div>
+        </div>
+        <p class="note" id="koNote" style="margin:8px 0 0"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>이럴 때 씁니다</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>공문·기안문·계약서의 <code>일금 … 원정</code></h3>
+        <p>기안문·공문·계약서·차용증에는 금액을 <code>일금 일천이백삼십사만 원정</code>처럼 한글로 적습니다. 숫자를 한글로 옮겨 적다 자릿수를 하나라도 놓치면 곤란해집니다.</p>
+      </div>
+      <div class="card">
+        <h3>견적서·세금계산서 금액 확인</h3>
+        <p>견적서·세금계산서·영수증의 숫자 금액(공급가액·부가세 포함 금액)을 한글 금액으로 바꿔 서로 맞는지 눈으로 확인할 때 씁니다.</p>
+      </div>
+      <div class="card">
+        <h3>한자 금액(갖은자) 표기</h3>
+        <p>계약서·어음·수표처럼 위변조를 막으려고 <code>壹·貳·參·肆·伍</code> 같은 갖은자로 금액을 적는 문서에도 바로 붙여 넣을 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <h2>자주 쓰는 금액 변환 예시</h2>
+    <div class="tbl-scroll">
+      <table class="cmp ex" aria-label="한글·한자 금액 변환 예시">
+        <colgroup><col style="width:19%"><col style="width:45%"><col style="width:36%"></colgroup>
+        <thead>
+          <tr><th>숫자 (원)</th><th>한글 금액 · 공문용</th><th>한자 금액 (갖은자)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>360,000</td><td>삼십육만 원<span class="formline">일금 삼십육만 원정</span></td><td class="hanja">參拾陸萬圓</td></tr>
+          <tr><td>2,450,000</td><td>이백사십오만 원<span class="formline">일금 이백사십오만 원정</span></td><td class="hanja">貳百肆拾伍萬圓</td></tr>
+          <tr><td>12,340,000</td><td>일천이백삼십사만 원<span class="formline">일금 일천이백삼십사만 원정</span></td><td class="hanja">壹仟貳百參拾肆萬圓</td></tr>
+          <tr><td>123,456,789</td><td>일억 이천삼백사십오만 육천칠백팔십구 원<span class="formline">일금 일억 이천삼백사십오만 육천칠백팔십구 원정</span></td><td class="hanja">壹億貳仟參百肆拾伍萬陸仟柒百捌拾玖圓</td></tr>
+          <tr><td>1,000,000,000</td><td>일십억 원<span class="formline">일금 일십억 원정</span></td><td class="hanja">壹拾億圓</td></tr>
+          <tr><td>1,234,567,890,123</td><td>일조 이천삼백사십오억 육천칠백팔십구만 일백이십삼 원<span class="formline">일금 일조 이천삼백사십오억 육천칠백팔십구만 일백이십삼 원정</span></td><td class="hanja">壹兆貳仟參百肆拾伍億陸仟柒百捌拾玖萬壹百貳拾參圓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">위 예시는 이 페이지의 변환기가 같은 규칙으로 계산한 결과입니다. 숫자 칸에 다른 금액을 넣어 직접 확인해 보세요.</p>
+  </section>
+
+  <section id="hanja">
+    <h2>한자 금액(갖은자) 표기 규칙</h2>
+    <p>계약서·어음·수표 같은 문서에는 숫자를 쉽게 고치지 못하도록 획이 많은 <b>갖은자</b>로 금액을 적습니다. 이 변환기는 아래 글자를 씁니다. (0은 <b>零</b>, 금액 단위는 <b>圓</b>, 공문용은 <b>一金 … 圓整</b>)</p>
+    <div class="kv" aria-label="갖은자 숫자">
+      <div><div class="h">壹</div><div class="w">1 · 일</div></div>
+      <div><div class="h">貳</div><div class="w">2 · 이</div></div>
+      <div><div class="h">參</div><div class="w">3 · 삼</div></div>
+      <div><div class="h">肆</div><div class="w">4 · 사</div></div>
+      <div><div class="h">伍</div><div class="w">5 · 오</div></div>
+      <div><div class="h">陸</div><div class="w">6 · 육</div></div>
+      <div><div class="h">柒</div><div class="w">7 · 칠</div></div>
+      <div><div class="h">捌</div><div class="w">8 · 팔</div></div>
+      <div><div class="h">玖</div><div class="w">9 · 구</div></div>
+    </div>
+    <div class="kv" aria-label="갖은자 자릿수">
+      <div><div class="h">拾</div><div class="w">십</div></div>
+      <div><div class="h">百</div><div class="w">백</div></div>
+      <div><div class="h">仟</div><div class="w">천</div></div>
+      <div><div class="h">萬</div><div class="w">만</div></div>
+      <div><div class="h">億</div><div class="w">억</div></div>
+      <div><div class="h">兆</div><div class="w">조</div></div>
+      <div><div class="h">京</div><div class="w">경</div></div>
+    </div>
+    <p class="note" style="margin-top:10px">예: <code>123,456,789</code> → 한자 금액 <b>壹億貳仟參百肆拾伍萬陸仟柒百捌拾玖圓</b> · 한자 공문용 <b>一金 壹億貳仟參百肆拾伍萬陸仟柒百捌拾玖圓整</b>. 문서에 따라 사·육·칠·팔·구를 四·六·七·八·九로 쓰거나 천을 阡으로 쓰기도 합니다. 한글 금액은 자릿값이 1이어도 <code>일천·일백</code>처럼 ‘일’을 붙여 표기합니다(표 검산 도우미 확장과 같은 규칙).</p>
+  </section>
+
+  <section id="how">
+    <h2>사용 방법</h2>
+    <ol class="steps">
+      <li><b>숫자 금액을 입력합니다.</b> <code>12,340,000</code> · <code>12,340,000원</code> · <code>3,500만원</code>처럼 쉼표·원 표기·만원 단위를 섞어도 읽습니다. 입력하는 즉시 아래에 결과가 나옵니다.</li>
+      <li><b>필요한 표기를 복사합니다.</b> 한글 금액, 공문·계약서용 ‘일금 … 원정’, 한자 금액(갖은자), 한자 공문용을 각각 복사 버튼으로 옮깁니다.</li>
+      <li><b>반대 방향도 됩니다.</b> ‘한글 금액 → 숫자’ 칸에 한글(또는 한자) 금액을 붙여 넣으면 <code>123,456,789</code>와 <code>123456789</code>를 함께 보여 줍니다.</li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq" open>
+      <summary>한글 금액 변환은 어떻게 하나요?</summary>
+      <p>위의 ‘숫자 → 한글·한자 금액’ 칸에 금액을 입력하면(예: 12,340,000) 한글 금액 ‘일천이백삼십사만 원’, 공문·계약서용 ‘일금 일천이백삼십사만 원정’, 한자 금액 ‘壹仟貳百參拾肆萬圓’이 바로 나옵니다. 설치나 회원가입 없이 쓸 수 있으며, 입력한 금액은 브라우저 안에서만 계산합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>‘일금 … 원정’ 표기는 언제 쓰나요?</summary>
+      <p>‘일금 … 원정’은 공문·기안문·계약서·영수증처럼 금액을 한글로 적어 위변조를 막는 문서에 씁니다. 이 도구는 123,456,789를 ‘일금 일억 이천삼백사십오만 육천칠백팔십구 원정’ 형태로 바꿔 복사할 수 있게 해 줍니다.</p>
+    </details>
+    <details class="faq">
+      <summary>한자 금액은 어떤 한자로 표기하나요?</summary>
+      <p>획을 더해 위변조를 어렵게 만든 갖은자로 표기합니다. 숫자는 壹·貳·參·肆·伍·陸·柒·捌·玖, 자릿수는 拾·百·仟·萬·億·兆·京을 쓰고 0은 零으로 씁니다. 예: 123,456,789 → 壹億貳仟參百肆拾伍萬陸仟柒百捌拾玖圓, 공문용은 一金 壹億貳仟參百肆拾伍萬陸仟柒百捌拾玖圓整입니다. 문서에 따라 四·六·七·八·九나 阡을 쓰기도 합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>한글 금액을 숫자로 되돌릴 수 있나요?</summary>
+      <p>네. ‘한글 금액 → 숫자’ 칸에 ‘일금 일억 이천삼백사십오만 육천칠백팔십구 원정’처럼 붙여 넣으면 쉼표 있는 숫자(123,456,789)와 쉼표 없는 숫자(123456789)를 보여 줍니다. ‘일금’, ‘원정’, 띄어쓰기, 쉼표는 있어도 없어도 되고, 한자 금액(갖은자)도 숫자로 되돌릴 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>만원 단위나 쉼표·공백이 있어도 변환되나요?</summary>
+      <p>네. ‘3,500만원’은 35,000,000원(삼천오백만 원)으로, ‘12,340,000원’이나 ‘12 340 000’처럼 원 표기·쉼표·공백이 섞여도 같은 금액으로 읽습니다. 소수점이 있는 금액과 음수는 변환하지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>어디까지 변환할 수 있나요?</summary>
+      <p>0원부터 99,999,999,999,999,999,999원(9,999경…)까지 만·억·조·경 단위를 지원합니다. 예를 들어 1,000,000,000,000은 ‘일조 원’, 10,000,000,000,000,000은 ‘일경 원’입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>입력한 금액이 서버로 전송되나요?</summary>
+      <p>아니요. 숫자·한글 금액 변환과 복사는 모두 브라우저 안에서만 처리하며 입력한 금액을 어떤 서버로도 보내지 않습니다. 이 안내 페이지의 방문 통계만 쿠키리스로 별도 집계됩니다(개인정보처리방침 5항).</p>
+    </details>
+    <details class="faq">
+      <summary>무료인가요?</summary>
+      <p>네. 이 페이지의 한글 금액 변환기와 표 검산 도우미의 무료 웹 도구는 설치·결제 없이 무료입니다. 브라우저 확장의 교차 검산·단위 정규화·일괄 내보내기 같은 PRO 기능만 무료 체험 3회 뒤 Gumroad 라이선스($7, 1회 구매·평생)로 열립니다.</p>
+    </details>
+  </section>
+
+  <section id="cta">
+    <h2>표 계산까지 이어서 — 표 검산 도우미</h2>
+    <div class="card cta-card">
+      <p>이 페이지는 <b>표 검산 도우미</b>의 무료 금액 변환 도구입니다. 같은 변환 로직이 확장 프로그램 팝업에도 있어서, 웹페이지 표에서 숫자 칸을 클릭하면 그 금액을 바로 한글 금액으로 바꿔 줍니다. Excel에서 복사한 표의 합계·교차 검산은 설치 없이 <b>무료 웹 표 검산 도구</b>에서 바로 해 볼 수 있습니다.</p>
+      <div class="links">
+        <a class="btn" href="table-cross-check.html">무료 웹 표 검산 도구 바로 쓰기</a>
+        <a class="btn sec" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
+        <a class="btn sec" href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-firefox.zip">Firefox 140+용 zip (v1.0.2)</a>
+      </div>
+      <p class="note" style="margin-top:12px">Chrome 웹 스토어는 v1.0.2 심사 중(2026-12-25 제출)입니다. Firefox 140+는 AMO 심사 중이라 승인 전에는 zip의 압축을 풀어 <code>about:debugging</code> → ‘임시적인 부가기능 로드’로 설치합니다. 확장의 교차 검산·단위 정규화·일괄 내보내기는 무료 체험 3회 뒤 PRO($7, 1회 구매·평생)로 열리고, 이 페이지의 한글 금액 변환과 무료 웹 도구는 설치 없이 무료입니다.</p>
+      <p class="note" style="margin:8px 0 0"><b>더 보기</b>: <a href="https://tiger9223.github.io/date-check-helper/civil-deadline.html">날짜·기한 검산 도우미 — 민법 초일 불산입 기한 만료일 계산기</a> · <a href="https://tiger9223.github.io/fixed-cost-2027/">2027 고정비·생활비 누수 진단기</a> · <a href="https://tiger9223.github.io/">전체 도구 안내</a> · <a href="https://github.com/tiger9223/table-check-helper">GitHub 저장소</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    © 2026 표 검산 도우미 · <a href="./">제품 안내</a><a href="privacy.html">개인정보처리방침</a><a href="https://tiger9223.github.io/fixed-cost-2027/">고정비 진단기</a><a href="https://tiger9223.github.io/date-check-helper/civil-deadline.html">날짜 검산</a><a href="https://github.com/tiger9223/table-check-helper">GitHub</a> · 문의: clscjr8496@gmail.com
+  </div>
+</footer>
+
+<script>
+/* 한글·한자 금액 변환 — 100% 브라우저 로컬 계산 (네트워크 없음)
+   숫자→한글 규칙은 표 검산 도우미 확장 v1.0.2의 한글 금액 변환과 같습니다. */
+(function () {
+  'use strict';
+
+  var KO_DIGITS = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  var KO_PLACES = ['', '십', '백', '천'];
+  var KO_GROUPS = ['', '만', '억', '조', '경'];
+  var HANJA_DIGITS = ['', '壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖'];
+  var HANJA_PLACES = ['', '拾', '百', '仟'];
+  var HANJA_GROUPS = ['', '萬', '億', '兆', '京'];
+  var MAX_DIGITS = 20; /* 0 ~ 99,999,999,999,999,999,999 (9,999경 …) */
+  var ZERO = BigInt(0);
+  var TEN = BigInt(10);
+  var LIMIT = BigInt('100000000000000000000'); /* 10^20 */
+
+  function norm(s) {
+    var t = String(s === null || s === undefined ? '' : s);
+    try { t = t.normalize('NFKC'); } catch (e) {}
+    return t;
+  }
+  function stripSpace(s) { return s.replace(/[\s\u00a0\u200b\u200c\u200d\ufeff]/g, ''); }
+
+  /* ---------------- 숫자 자릿수 → 한글·한자 ---------------- */
+  function chunkToWords(chunk, digitsArr, placesArr) {
+    var s = String(chunk).replace(/^0+/, '');
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var d = Number(s.charAt(i));
+      if (!d) continue;
+      out += digitsArr[d] + placesArr[s.length - 1 - i];
+    }
+    return out;
+  }
+
+  function digitsToWords(digits) {
+    if (digits === '0') return { ko: '영', hanja: '零' };
+    var chunks = [];
+    for (var end = digits.length; end > 0; end -= 4) {
+      chunks.push(digits.slice(Math.max(0, end - 4), end));
+    }
+    if (chunks.length > KO_GROUPS.length) return null;
+    var koParts = [], hanjaParts = [];
+    for (var gi = chunks.length - 1; gi >= 0; gi--) {
+      if (/^0+$/.test(chunks[gi])) continue;
+      koParts.push(chunkToWords(chunks[gi], KO_DIGITS, KO_PLACES) + KO_GROUPS[gi]);
+      hanjaParts.push(chunkToWords(chunks[gi], HANJA_DIGITS, HANJA_PLACES) + HANJA_GROUPS[gi]);
+    }
+    return { ko: koParts.join(' '), hanja: hanjaParts.join('') };
+  }
+
+  /* ---------------- ① 숫자 입력 파싱 ---------------- */
+  var NUM_SUFFIXES = [
+    ['억원', 8], ['천만원', 7], ['백만원', 6], ['천원', 3], ['만원', 4],
+    ['억', 8], ['만', 4], ['원', 0]
+  ];
+
+  function parseNumericInput(raw) {
+    var s = stripSpace(norm(raw));
+    if (!s) return { ok: false, empty: true };
+    if (/^[-−–—△▲]/.test(s) || /^\(.+\)$/.test(s)) return { ok: false, reason: 'negative' };
+    s = s.replace(/^[₩￦]/, '');
+    if (!s) return { ok: false, reason: 'format' };
+    var exp = 0;
+    for (var i = 0; i < NUM_SUFFIXES.length; i++) {
+      var suf = NUM_SUFFIXES[i][0];
+      if (s.length > suf.length && s.slice(-suf.length) === suf) {
+        exp = NUM_SUFFIXES[i][1];
+        s = s.slice(0, s.length - suf.length);
+        break;
+      }
+    }
+    if (!/^\d+$/.test(s) && !/^\d{1,3}(?:,\d{3})+$/.test(s)) return { ok: false, reason: 'format' };
+    var digits = s.replace(/,/g, '').replace(/^0+(?=\d)/, '');
+    if (exp > 0 && digits !== '0') digits += new Array(exp + 1).join('0');
+    digits = digits.replace(/^0+(?=\d)/, '');
+    if (digits.length > MAX_DIGITS) return { ok: false, reason: 'range' };
+    return { ok: true, digits: digits };
+  }
+
+  /* ---------------- ② 한글·한자 금액 → 숫자 ---------------- */
+  var WORD_DIGITS = {
+    '영': 0, '공': 0, '빵': 0, '零': 0,
+    '일': 1, '壹': 1, '이': 2, '貳': 2, '삼': 3, '參': 3, '사': 4, '肆': 4,
+    '오': 5, '伍': 5, '육': 6, '륙': 6, '陸': 6, '칠': 7, '柒': 7,
+    '팔': 8, '捌': 8, '구': 9, '玖': 9
+  };
+  var WORD_SMALL = {
+    '십': BigInt(10), '拾': BigInt(10),
+    '백': BigInt(100), '百': BigInt(100),
+    '천': BigInt(1000), '仟': BigInt(1000), '阡': BigInt(1000)
+  };
+  var WORD_BIG = {
+    '만': BigInt(10000), '萬': BigInt(10000),
+    '억': BigInt(100000000), '億': BigInt(100000000),
+    '조': BigInt(1000000000000), '兆': BigInt(1000000000000),
+    '경': BigInt(10000000000000000), '京': BigInt(10000000000000000)
+  };
+
+  function parseKoreanInput(raw) {
+    var s = stripSpace(norm(raw));
+    if (!s) return { ok: false, empty: true };
+    if (/^[-−–—△▲]/.test(s) || /^마이너스/.test(s) || /^\(.+\)$/.test(s)) return { ok: false, reason: 'negative' };
+    s = s.replace(/^(일금|一金|금)/, '');
+    s = s.replace(/(원정|원|정|圓整|圓)$/, '');
+    s = s.replace(/整$/, '');
+    s = s.replace(/,/g, '');
+    if (!s) return { ok: false, reason: 'format' };
+
+    var total = ZERO, section = ZERO, current = ZERO;
+    var lastBig = null, lastSmall = null, any = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch >= '0' && ch <= '9') {
+        current = current * TEN + BigInt(ch.charCodeAt(0) - 48);
+        any = true;
+      } else if (Object.prototype.hasOwnProperty.call(WORD_DIGITS, ch)) {
+        current = current * TEN + BigInt(WORD_DIGITS[ch]);
+        any = true;
+      } else if (Object.prototype.hasOwnProperty.call(WORD_SMALL, ch)) {
+        var su = WORD_SMALL[ch];
+        if (lastSmall !== null && su >= lastSmall) return { ok: false, reason: 'format' };
+        section += (current === ZERO ? BigInt(1) : current) * su;
+        current = ZERO;
+        lastSmall = su;
+        any = true;
+      } else if (Object.prototype.hasOwnProperty.call(WORD_BIG, ch)) {
+        var bu = WORD_BIG[ch];
+        if (lastBig !== null && bu >= lastBig) return { ok: false, reason: 'format' };
+        var grp = section + current;
+        if (grp === ZERO) grp = BigInt(1);
+        total += grp * bu;
+        section = ZERO;
+        current = ZERO;
+        lastBig = bu;
+        lastSmall = null;
+        any = true;
+      } else {
+        return { ok: false, reason: 'format' };
+      }
+    }
+    if (!any) return { ok: false, reason: 'format' };
+    total += section + current;
+    if (total >= LIMIT) return { ok: false, reason: 'range' };
+    return { ok: true, value: total };
+  }
+
+  /* ---------------- 복사 ---------------- */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function copyText(text, btn) {
+    if (!text) return;
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    var done = function () {
+      btn.textContent = '복사됨!';
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  /* ---------------- ① DOM ---------------- */
+  var numInput = document.getElementById('numInput');
+  var numNote = document.getElementById('numNote');
+  var NUM_KEYS = ['koPlain', 'koFormal', 'hanjaPlain', 'hanjaFormal'];
+  var numEls = {}, numBtns = {}, numTexts = { koPlain: '', koFormal: '', hanjaPlain: '', hanjaFormal: '' };
+  NUM_KEYS.forEach(function (k) {
+    numEls[k] = document.getElementById(k);
+    numBtns[k] = document.getElementById('copy' + k.charAt(0).toUpperCase() + k.slice(1));
+  });
+
+  function renderNumberSide() {
+    var r = parseNumericInput(numInput.value);
+    var w = r.ok ? digitsToWords(r.digits) : null;
+    if (!r.ok || !w) {
+      numTexts = { koPlain: '', koFormal: '', hanjaPlain: '', hanjaFormal: '' };
+      NUM_KEYS.forEach(function (k) { numEls[k].textContent = '—'; numBtns[k].disabled = true; });
+      if (r.empty) {
+        numNote.textContent = '금액을 입력하면 한글 금액과 한자 금액으로 바꿔 드려요. 예: 12,340,000 · 3,500만원';
+      } else if (r.reason === 'negative') {
+        numNote.textContent = '0원 이상의 금액만 변환합니다. (음수는 지원하지 않아요)';
+      } else if (r.reason === 'range') {
+        numNote.textContent = '금액이 너무 큽니다. 0원 ~ 99,999,999,999,999,999,999원(9,999경…)까지 변환할 수 있어요.';
+      } else {
+        numNote.textContent = '숫자(금액)로 읽을 수 없어요. 예: 12,340,000 · 12,340,000원 · 3,500만원 (소수점·음수는 지원하지 않아요)';
+      }
+      return;
+    }
+    numTexts.koPlain = w.ko + ' 원';
+    numTexts.koFormal = '일금 ' + w.ko + ' 원정';
+    numTexts.hanjaPlain = w.hanja + '圓';
+    numTexts.hanjaFormal = '一金 ' + w.hanja + '圓整';
+    NUM_KEYS.forEach(function (k) { numEls[k].textContent = numTexts[k]; numBtns[k].disabled = false; });
+    numNote.textContent = (r.digits === '0' ? '0원은 ‘영 원’으로 표기합니다. ' : '') +
+      '입력한 금액은 이 브라우저 안에서만 변환했고 서버로 보내지 않습니다.';
+  }
+
+  /* ---------------- ② DOM ---------------- */
+  var koInput = document.getElementById('koInput');
+  var koNote = document.getElementById('koNote');
+  var numComma = document.getElementById('numComma');
+  var numRaw = document.getElementById('numRaw');
+  var koEcho = document.getElementById('koEcho');
+  var copyNumComma = document.getElementById('copyNumComma');
+  var copyNumRaw = document.getElementById('copyNumRaw');
+  var koTexts = { comma: '', raw: '', echo: '' };
+
+  function renderKoreanSide() {
+    var r = parseKoreanInput(koInput.value);
+    if (!r.ok) {
+      koTexts = { comma: '', raw: '', echo: '' };
+      numComma.textContent = '—'; numRaw.textContent = '—'; koEcho.textContent = '—';
+      copyNumComma.disabled = true; copyNumRaw.disabled = true;
+      if (r.empty) {
+        koNote.textContent = '한글 금액을 입력하면 숫자로 되돌려 드려요. 예: 삼십육만 원 · 일금 일천이백삼십사만 원정';
+      } else if (r.reason === 'negative') {
+        koNote.textContent = '0원 이상의 금액만 변환합니다. (음수는 지원하지 않아요)';
+      } else if (r.reason === 'range') {
+        koNote.textContent = '금액이 너무 큽니다. 0원 ~ 99,999,999,999,999,999,999원(9,999경…)까지 변환할 수 있어요.';
+      } else {
+        koNote.textContent = '한글 금액으로 읽을 수 없어요. 예: 삼십육만 원 · 일금 일천이백삼십사만 원정 · 일조 원 (차례가 바뀐 단위는 읽지 못해요)';
+      }
+      return;
+    }
+    var digits = r.value.toString();
+    var w = digitsToWords(digits);
+    koTexts.raw = digits;
+    koTexts.comma = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    koTexts.echo = w.ko + ' 원';
+    numComma.textContent = koTexts.comma;
+    numRaw.textContent = koTexts.raw;
+    koEcho.textContent = koTexts.echo;
+    copyNumComma.disabled = false; copyNumRaw.disabled = false;
+    koNote.textContent = '한글로 다시 읽으면 “' + koTexts.echo + '”입니다. ‘일금’·‘원정’·한자 금액(갖은자)도 그대로 읽어요.';
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  NUM_KEYS.forEach(function (k) {
+    numBtns[k].setAttribute('data-label', numBtns[k].textContent);
+    numBtns[k].addEventListener('click', function () { copyText(numTexts[k], numBtns[k]); });
+  });
+  copyNumComma.setAttribute('data-label', copyNumComma.textContent);
+  copyNumRaw.setAttribute('data-label', copyNumRaw.textContent);
+  copyNumComma.addEventListener('click', function () { copyText(koTexts.comma, copyNumComma); });
+  copyNumRaw.addEventListener('click', function () { copyText(koTexts.raw, copyNumRaw); });
+
+  var exBtns = document.querySelectorAll('.ex-btn');
+  for (var i = 0; i < exBtns.length; i++) {
+    exBtns[i].addEventListener('click', function () {
+      numInput.value = this.getAttribute('data-amount');
+      renderNumberSide();
+    });
+  }
+  var koExBtns = document.querySelectorAll('.ko-ex-btn');
+  for (var j = 0; j < koExBtns.length; j++) {
+    koExBtns[j].addEventListener('click', function () {
+      koInput.value = this.getAttribute('data-korean');
+      renderKoreanSide();
+    });
+  }
+  numInput.addEventListener('input', renderNumberSide);
+  koInput.addEventListener('input', renderKoreanSide);
+
+  renderNumberSide();
+  renderKoreanSide();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8b832549f28b4271a3bba252e598d1bb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
