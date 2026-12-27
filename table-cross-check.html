@@ -143,9 +143,12 @@
       "name": "표 검산 도우미",
       "alternateName": "Table Check Helper",
       "applicationCategory": "BrowserApplication",
-      "operatingSystem": "Microsoft Edge (Chromium), Firefox 140+",
+      "operatingSystem": "Chrome, Microsoft Edge (Chromium), Firefox 140+",
       "url": "https://tiger9223.github.io/table-check-helper/table-cross-check.html",
-      "installUrl": "https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh",
+      "installUrl": [
+        "https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm",
+        "https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh"
+      ],
       "softwareVersion": "1.0.2",
       "inLanguage": "ko",
       "description": "웹페이지 표의 가로·세로 합계를 교차 검산하고 금액을 공문용 한글 금액(일금 … 원정)으로 변환하는 브라우저 확장프로그램. 표 데이터는 브라우저 안에서만 처리한다.",
@@ -181,7 +184,7 @@
         {
           "@type": "Question",
           "name": "어떤 브라우저에서 쓸 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Microsoft Edge 추가 기능 스토어에서 정식 게시 중이며(zip 수동 설치로 Chrome·Edge 등 Chromium 브라우저에 설치 가능), Firefox 140 이상에서는 승인 전까지 임시 설치만 됩니다. Chrome 웹 스토어에는 v1.0.2를 심사 제출한 상태입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Chrome 웹 스토어와 Microsoft Edge 추가 기능 스토어에서 정식 게시(v1.0.2)되어 있어 Chrome·Edge에서 바로 설치할 수 있습니다. zip 수동 설치로 다른 Chromium 브라우저에도 설치할 수 있고, Firefox 140 이상은 AMO 심사가 끝날 때까지 임시 설치만 됩니다." }
         },
         {
           "@type": "Question",
@@ -215,9 +218,10 @@
     <h1>웹 표 합계·교차 검산 &amp; <span class="hl">공문 한글 금액('일금…원정') 변환</span></h1>
     <p class="lead">견적서·품의서·예산표 같은 웹페이지 표를 열어 두고 툴바 아이콘만 누르면, <b>가로·세로 합계가 서로 맞는지 교차 검산</b>하고 숫자를 <b>공문용 한글 금액 "일금 … 원정"</b>으로 바꿔 줍니다. 교차 검산은 무료 체험 3회 뒤 PRO 기능이고, 아래 <a href="#tool">바로 쓰는 웹 무료 도구</a>는 설치 없이 지금 바로 쓸 수 있습니다. 표 데이터는 밖으로 나가지 않고 내 브라우저 안에서만 계산합니다.</p>
     <div class="cta">
-      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">Chrome 웹 스토어에서 무료 설치</a>
+      <a class="btn sec" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
     </div>
-    <p class="note">Chrome 웹 스토어 심사 중(2026-12-25 제출) — 승인되면 Chrome에서도 설치할 수 있습니다. · Firefox 140+는 임시 설치(zip)만 가능 · PRO $7 (1회 구매·평생)은 <a href="#price">가격 안내</a> 참고</p>
+    <p class="note">Chrome 웹 스토어·Microsoft Edge 추가 기능 스토어 정식 게시(v1.0.2) · Firefox 140+는 AMO 심사 중이라 임시 설치(zip)만 가능 · PRO $7 (1회 구매·평생)은 <a href="#price">가격 안내</a> 참고</p>
   </div>
 
   <section id="tool">
@@ -262,7 +266,8 @@
           <p class="bt">붙여넣지 않고 웹페이지 표를 그대로 검산하려면 브라우저 확장(무료 설치 · 교차 검산 체험 3회)을 써 보세요.</p>
           <p class="bd">PRO($7)는 무제한 교차 검산·불일치 하이라이트·원화 정규화·CSV/JSON 내보내기를 제공합니다.</p>
           <div class="links">
-            <a class="btn sm" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Edge에서 무료 설치</a>
+            <a class="btn sm" href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">Chrome에서 무료 설치</a>
+            <a class="btn sec sm" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Edge에서 무료 설치</a>
             <a class="btn sec sm" href="https://clscjr.gumroad.com/l/table-check-helper-pro">PRO ($7) 보기</a>
           </div>
         </div>
@@ -416,10 +421,11 @@
     <p class="note">결제는 Gumroad에서 카드로 한 번, 라이선스 키를 팝업의 "프로 라이선스" 칸에 넣으면 됩니다. 환불·분쟁된 키는 24시간 주기 확인으로 자동 비활성화됩니다. 3회 체험이 끝나도 무료 기능은 계속 쓸 수 있습니다.</p>
     <p class="trust-line" id="trustPrice">업데이트 무료 반영 · 1회 구매 평생 · 체험 종료 후에도 무료 기능 유지</p>
     <div class="links">
-      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">Chrome 웹 스토어에서 무료 설치</a>
+      <a class="btn sec" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
       <a class="btn sec" href="https://clscjr.gumroad.com/l/table-check-helper-pro">Gumroad에서 PRO ($7) 구매</a>
     </div>
-    <p class="note" style="margin-top:12px">보조 설치 경로 — <a href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">무료 체험 zip (v1.0.2)</a>는 압축을 풀어 브라우저 확장 페이지에서 <b>개발자 모드</b>를 켜고 ‘압축 해제된 확장 프로그램 로드’로 설치합니다(일반 사용자에게는 Edge 스토어 설치를 권장). <a href="https://github.com/tiger9223/table-check-helper/releases">GitHub 릴리스(모든 zip)</a></p>
+    <p class="note" style="margin-top:12px">보조 설치 경로 — <a href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">무료 체험 zip (v1.0.2)</a>는 압축을 풀어 브라우저 확장 페이지에서 <b>개발자 모드</b>를 켜고 ‘압축 해제된 확장 프로그램 로드’로 설치합니다(일반 사용자에게는 Chrome·Edge 스토어 설치를 권장). <a href="https://github.com/tiger9223/table-check-helper/releases">GitHub 릴리스(모든 zip)</a></p>
   </section>
 
   <section id="faq">
@@ -442,7 +448,7 @@
     </details>
     <details class="faq">
       <summary>어떤 브라우저에서 쓸 수 있나요?</summary>
-      <p>Microsoft Edge 추가 기능 스토어에서 정식 게시 중이며(zip 수동 설치로 Chrome·Edge 등 Chromium 브라우저에 설치 가능), Firefox 140 이상에서는 승인 전까지 임시 설치만 됩니다. Chrome 웹 스토어에는 v1.0.2를 심사 제출한 상태입니다.</p>
+      <p>Chrome 웹 스토어와 Microsoft Edge 추가 기능 스토어에서 정식 게시(v1.0.2)되어 있어 Chrome·Edge에서 바로 설치할 수 있습니다. zip 수동 설치로 다른 Chromium 브라우저에도 설치할 수 있고, Firefox 140 이상은 AMO 심사가 끝날 때까지 임시 설치만 됩니다.</p>
     </details>
     <details class="faq">
       <summary>무료로 어디까지 쓸 수 있나요?</summary>
@@ -461,7 +467,7 @@
       <a class="btn sec" href="https://github.com/tiger9223/table-check-helper">GitHub 저장소</a>
       <a class="btn sec" href="mailto:clscjr8496@gmail.com">문의 메일</a>
     </div>
-    <p class="note">결과는 검산 보조용입니다. 최종 금액·법적 효력은 원본 문서와 회계 기준에 따라 확인해 주세요. 마지막 갱신: 2026-12-26.</p>
+    <p class="note">결과는 검산 보조용입니다. 최종 금액·법적 효력은 원본 문서와 회계 기준에 따라 확인해 주세요. 마지막 갱신: 2026-12-27.</p>
   </section>
 </main>
 
