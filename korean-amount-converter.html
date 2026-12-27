@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한글 금액 변환기 — 숫자 ↔ 한글·한자 금액(일금…원정) 무료 변환 | 표 검산 도우미</title>
-<meta name="description" content="숫자 금액을 한글 금액·공문용 '일금 … 원정'·한자 금액(갖은자)으로 즉시 변환하고, 한글 금액을 넣으면 숫자(123,456,789)로 되돌려 주는 무료 웹 변환기. 설치·가입 없이 바로, 입력한 금액은 브라우저 안에서만 처리합니다.">
+<meta name="description" content="숫자 금액을 한글 금액·공문용 '일금 … 원정'·행정업무 시행규칙 제2조 '금113,560원(금일십일만삼천오백육십원)'·한자 금액(갖은자)으로 즉시 변환하고, 한글 금액을 넣으면 숫자(123,456,789)로 되돌려 주는 무료 웹 변환기. 설치 없이 바로, 입력한 금액은 브라우저 안에서만 처리합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tiger9223.github.io/table-check-helper/korean-amount-converter.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3E%ED%91%9C%3C/text%3E%3C/svg%3E">
@@ -147,12 +147,12 @@
         {
           "@type": "Question",
           "name": "한글 금액 변환은 어떻게 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "위의 '숫자 → 한글·한자 금액' 칸에 금액을 입력하면(예: 12,340,000) 한글 금액 '일천이백삼십사만 원', 공문·계약서용 '일금 일천이백삼십사만 원정', 한자 금액 '壹仟貳百參拾肆萬圓'이 바로 나옵니다. 설치나 회원가입 없이 쓸 수 있으며, 입력한 금액은 브라우저 안에서만 계산합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "위의 '숫자 → 한글·한자 금액' 칸에 금액을 입력하면(예: 12,340,000) 한글 금액 '일천이백삼십사만 원', 공문·계약서용 '일금 일천이백삼십사만 원정', 한자 금액 '壹仟貳百參拾肆萬圓'이 바로 나옵니다. 공문용(행정업무 시행규칙 제2조) '금12,340,000원(금일천이백삼십사만원)'도 함께 나옵니다. 설치나 회원가입 없이 쓸 수 있으며, 입력한 금액은 브라우저 안에서만 계산합니다." }
         },
         {
           "@type": "Question",
           "name": "'일금 … 원정' 표기는 언제 쓰나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "'일금 … 원정'은 공문·기안문·계약서·영수증처럼 금액을 한글로 적어 위변조를 막는 문서에 씁니다. 이 도구는 123,456,789를 '일금 일억 이천삼백사십오만 육천칠백팔십구 원정' 형태로 바꿔 복사할 수 있게 해 줍니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "'일금 … 원정'은 공문·기안문·계약서·영수증처럼 금액을 한글로 적어 위변조를 막는 문서에 씁니다. 이 도구는 123,456,789를 '일금 일억 이천삼백사십오만 육천칠백팔십구 원정' 형태로 바꿔 복사할 수 있게 해 줍니다. 공문에서 쓰는 행정업무의 운영 및 혁신에 관한 규정 시행규칙 제2조 형식인 '금113,560원(금일십일만삼천오백육십원)'도 함께 만들어 복사할 수 있습니다." }
         },
         {
           "@type": "Question",
@@ -166,8 +166,8 @@
         },
         {
           "@type": "Question",
-          "name": "만원 단위나 쉼표·공백이 있어도 변환되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네. '3,500만원'은 35,000,000원(삼천오백만 원)으로, '12,340,000원'이나 '12 340 000'처럼 원 표기·쉼표·공백이 섞여도 같은 금액으로 읽습니다. 소수점이 있는 금액과 음수는 변환하지 않습니다." }
+          "name": "만원·억 단위나 쉼표·공백이 섞여도 변환되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. '3,500만원'은 35,000,000원(삼천오백만 원), '1억 2천만원'은 120,000,000원, '1.5억'은 150,000,000원으로 읽습니다. '12,340,000원'·'12,340,000원정'·'12 340 000'처럼 원 표기·쉼표·공백이 섞여도 같은 금액으로 읽습니다. 소수점은 '1.5억'처럼 단위가 있을 때만 지원하며, 음수는 변환하지 않습니다." }
         },
         {
           "@type": "Question",
@@ -223,15 +223,17 @@
 
       <div class="tool" id="tool-num">
         <h3><span class="tag free">무료</span> ① 숫자 → 한글·한자 금액</h3>
-        <p class="note" style="margin:2px 0 0">금액을 넣으면 한글 금액·공문용 <code>일금 … 원정</code>·한자 금액이 입력하는 즉시 나옵니다.</p>
-        <label for="numInput">금액 (원) — 쉼표·공백·‘만원’ 단위 허용</label>
-        <input id="numInput" type="text" inputmode="numeric" autocomplete="off" value="123,456,789" placeholder="예: 12,340,000 · 3,500만원">
+        <p class="note" style="margin:2px 0 0">금액을 넣으면 한글 금액·공문용 <code>일금 … 원정</code>·공문용(행정업무 시행규칙 제2조) <code>금113,560원(금일십일만삼천오백육십원)</code>·한자 금액이 입력하는 즉시 나옵니다.</p>
+        <label for="numInput">금액 (원) — 쉼표·‘만원’·‘억’ 단위, 소수(1.5억) 허용</label>
+        <input id="numInput" type="text" inputmode="numeric" autocomplete="off" value="123,456,789" placeholder="예: 12,340,000 · 1억 2천만원 · 1.5억">
         <div class="row" role="group" aria-label="자주 쓰는 예시">
           <span class="ex-label">자주 쓰는 예시</span>
           <button type="button" class="chip ex-btn" data-amount="2,450,000">견적서 · 2,450,000원</button>
           <button type="button" class="chip ex-btn" data-amount="11,000,000">세금계산서 · 11,000,000원</button>
           <button type="button" class="chip ex-btn" data-amount="123,456,789">계약서 · 123,456,789원</button>
           <button type="button" class="chip ex-btn" data-amount="3,500만원">만원 단위 · 3,500만원</button>
+          <button type="button" class="chip ex-btn" data-amount="1억 2천만원">1억 2천만원</button>
+          <button type="button" class="chip ex-btn" data-amount="1.5억">1.5억</button>
         </div>
         <div class="amt-out" aria-live="polite">
           <div class="amt-line">
@@ -250,6 +252,13 @@
           </div>
           <div class="amt-line">
             <div>
+              <div class="k">공문용 · 행정업무 시행규칙 제2조 (금…원(금…원))</div>
+              <div class="v" id="koRule">—</div>
+            </div>
+            <button type="button" class="btn sec sm" id="copyKoRule">복사</button>
+          </div>
+          <div class="amt-line">
+            <div>
               <div class="k">한자 금액 (갖은자)</div>
               <div class="v hanja" id="hanjaPlain">—</div>
             </div>
@@ -265,7 +274,7 @@
         </div>
         <div class="bridge-cta" id="bridge-num">
           <p class="bt">금액 변환 후 표 합계·가로세로 교차 검산까지 한 번에 확인하기</p>
-          <p class="bd">금액이 여러 줄인 견적서·예산표는 <b>무료 웹 표 검산 도구</b>에 붙여넣어 합계와 가로·세로 교차 검산을 바로 확인하세요. 페이지 표를 자동으로 읽어 검산하려면 <b>표 검산 도우미 PRO($7 · 1회 구매·평생)</b> — 가로·세로 교차 검산과 불일치 칸 하이라이트, 원화 단위 정규화, 전체 표 일괄 CSV/JSON 내보내기.</p>
+          <p class="bd">금액이 여러 줄인 견적서·예산표는 <b>무료 웹 표 검산 도구</b>에 붙여넣어 합계와 가로·세로 교차 검산을 바로 확인하세요. 페이지 표를 자동으로 읽어 검산하려면 <b>표 검산 도우미 PRO($7 · 1회 구매·평생)</b> — 붙여넣기 없이 업무 페이지에서 바로 검산, 불일치 칸 표시(빨간 박스), 원화 단위 정규화, 전체 표 일괄 CSV/JSON 내보내기.</p>
           <div class="links">
             <a class="btn sm" href="table-cross-check.html#tool">무료 웹 표 검산 도구 바로 쓰기</a>
             <a class="btn sec sm" href="https://clscjr.gumroad.com/l/table-check-helper-pro">표 검산 도우미 PRO ($7) 보기</a>
@@ -309,7 +318,7 @@
         </div>
         <div class="bridge-cta" id="bridge-ko">
           <p class="bt">금액 변환 후 표 합계·가로세로 교차 검산까지 한 번에 확인하기</p>
-          <p class="bd">되돌린 숫자를 표에 넣었다면 <b>무료 웹 표 검산 도구</b>에서 합계·교차 검산을 설치 없이 바로 해 보세요. 페이지 표를 자동으로 검산하려면 <b>표 검산 도우미 PRO($7 · 1회 구매·평생)</b> — 가로·세로 교차 검산과 불일치 칸 하이라이트, 원화 단위 정규화, 전체 표 일괄 CSV/JSON 내보내기.</p>
+          <p class="bd">되돌린 숫자를 표에 넣었다면 <b>무료 웹 표 검산 도구</b>에서 합계·교차 검산을 설치 없이 바로 해 보세요. 페이지 표를 자동으로 검산하려면 <b>표 검산 도우미 PRO($7 · 1회 구매·평생)</b> — 붙여넣기 없이 업무 페이지에서 바로 검산, 불일치 칸 표시(빨간 박스), 원화 단위 정규화, 전체 표 일괄 CSV/JSON 내보내기.</p>
           <div class="links">
             <a class="btn sm" href="table-cross-check.html#tool">무료 웹 표 검산 도구 바로 쓰기</a>
             <a class="btn sec sm" href="https://clscjr.gumroad.com/l/table-check-helper-pro">표 검산 도우미 PRO ($7) 보기</a>
@@ -389,8 +398,8 @@
   <section id="how">
     <h2>사용 방법</h2>
     <ol class="steps">
-      <li><b>숫자 금액을 입력합니다.</b> <code>12,340,000</code> · <code>12,340,000원</code> · <code>3,500만원</code>처럼 쉼표·원 표기·만원 단위를 섞어도 읽습니다. 입력하는 즉시 아래에 결과가 나옵니다.</li>
-      <li><b>필요한 표기를 복사합니다.</b> 한글 금액, 공문·계약서용 ‘일금 … 원정’, 한자 금액(갖은자), 한자 공문용을 각각 복사 버튼으로 옮깁니다.</li>
+      <li><b>숫자 금액을 입력합니다.</b> <code>12,340,000</code> · <code>12,340,000원정</code> · <code>3,500만원</code> · <code>1억 2천만원</code> · <code>1.5억</code>처럼 쉼표·원 표기·단위·소수를 섞어도 읽습니다. 입력하는 즉시 아래에 결과가 나옵니다.</li>
+      <li><b>필요한 표기를 복사합니다.</b> 한글 금액, 공문·계약서용 ‘일금 … 원정’, 공문용(행정업무 시행규칙 제2조) ‘금113,560원(금일십일만삼천오백육십원)’, 한자 금액(갖은자), 한자 공문용을 각각 복사 버튼으로 옮깁니다.</li>
       <li><b>반대 방향도 됩니다.</b> ‘한글 금액 → 숫자’ 칸에 한글(또는 한자) 금액을 붙여 넣으면 <code>123,456,789</code>와 <code>123456789</code>를 함께 보여 줍니다.</li>
     </ol>
   </section>
@@ -399,11 +408,11 @@
     <h2>자주 묻는 질문</h2>
     <details class="faq" open>
       <summary>한글 금액 변환은 어떻게 하나요?</summary>
-      <p>위의 ‘숫자 → 한글·한자 금액’ 칸에 금액을 입력하면(예: 12,340,000) 한글 금액 ‘일천이백삼십사만 원’, 공문·계약서용 ‘일금 일천이백삼십사만 원정’, 한자 금액 ‘壹仟貳百參拾肆萬圓’이 바로 나옵니다. 설치나 회원가입 없이 쓸 수 있으며, 입력한 금액은 브라우저 안에서만 계산합니다.</p>
+      <p>위의 ‘숫자 → 한글·한자 금액’ 칸에 금액을 입력하면(예: 12,340,000) 한글 금액 ‘일천이백삼십사만 원’, 공문·계약서용 ‘일금 일천이백삼십사만 원정’, 한자 금액 ‘壹仟貳百參拾肆萬圓’이 바로 나옵니다. 공문용(행정업무 시행규칙 제2조) ‘금12,340,000원(금일천이백삼십사만원)’도 함께 나옵니다. 설치나 회원가입 없이 쓸 수 있으며, 입력한 금액은 브라우저 안에서만 계산합니다.</p>
     </details>
     <details class="faq">
       <summary>‘일금 … 원정’ 표기는 언제 쓰나요?</summary>
-      <p>‘일금 … 원정’은 공문·기안문·계약서·영수증처럼 금액을 한글로 적어 위변조를 막는 문서에 씁니다. 이 도구는 123,456,789를 ‘일금 일억 이천삼백사십오만 육천칠백팔십구 원정’ 형태로 바꿔 복사할 수 있게 해 줍니다.</p>
+      <p>‘일금 … 원정’은 공문·기안문·계약서·영수증처럼 금액을 한글로 적어 위변조를 막는 문서에 씁니다. 이 도구는 123,456,789를 ‘일금 일억 이천삼백사십오만 육천칠백팔십구 원정’ 형태로 바꿔 복사할 수 있게 해 줍니다. 공문에서 쓰는 행정업무의 운영 및 혁신에 관한 규정 시행규칙 제2조 형식인 ‘금113,560원(금일십일만삼천오백육십원)’도 함께 만들어 복사할 수 있습니다.</p>
     </details>
     <details class="faq">
       <summary>한자 금액은 어떤 한자로 표기하나요?</summary>
@@ -414,8 +423,8 @@
       <p>네. ‘한글 금액 → 숫자’ 칸에 ‘일금 일억 이천삼백사십오만 육천칠백팔십구 원정’처럼 붙여 넣으면 쉼표 있는 숫자(123,456,789)와 쉼표 없는 숫자(123456789)를 보여 줍니다. ‘일금’, ‘원정’, 띄어쓰기, 쉼표는 있어도 없어도 되고, 한자 금액(갖은자)도 숫자로 되돌릴 수 있습니다.</p>
     </details>
     <details class="faq">
-      <summary>만원 단위나 쉼표·공백이 있어도 변환되나요?</summary>
-      <p>네. ‘3,500만원’은 35,000,000원(삼천오백만 원)으로, ‘12,340,000원’이나 ‘12 340 000’처럼 원 표기·쉼표·공백이 섞여도 같은 금액으로 읽습니다. 소수점이 있는 금액과 음수는 변환하지 않습니다.</p>
+      <summary>만원·억 단위나 쉼표·공백이 섞여도 변환되나요?</summary>
+      <p>네. ‘3,500만원’은 35,000,000원(삼천오백만 원), ‘1억 2천만원’은 120,000,000원, ‘1.5억’은 150,000,000원으로 읽습니다. ‘12,340,000원’·‘12,340,000원정’·‘12 340 000’처럼 원 표기·쉼표·공백이 섞여도 같은 금액으로 읽습니다. 소수점은 ‘1.5억’처럼 단위가 있을 때만 지원하며, 음수는 변환하지 않습니다.</p>
     </details>
     <details class="faq">
       <summary>어디까지 변환할 수 있나요?</summary>
@@ -506,32 +515,61 @@
   }
 
   /* ---------------- ① 숫자 입력 파싱 ---------------- */
-  var NUM_SUFFIXES = [
-    ['억원', 8], ['천만원', 7], ['백만원', 6], ['천원', 3], ['만원', 4],
-    ['억', 8], ['만', 4], ['원', 0]
-  ];
+  /* 단위 표기: 십=1 · 백=2 · 천=3 · 만=4 · 억=8 · 조=12 · 경=16(10의 지수) */
+  var NUM_UNIT_EXP = { '십': 1, '백': 2, '천': 3, '만': 4, '억': 8, '조': 12, '경': 16 };
+
+  /* 단위가 섞인 입력: '1억 2천만원', '1.5억', '3,500만원', '2백만원' → 숫자 */
+  function parseMixedNumber(s) {
+    var n = s.length, i = 0, total = ZERO, lastBigExp = -1, tokens = 0;
+    while (i < n) {
+      var numRaw = '';
+      while (i < n && /[0-9.,]/.test(s.charAt(i))) { numRaw += s.charAt(i); i++; }
+      if (!numRaw) return { ok: false, reason: 'format' };
+      var unitRaw = '';
+      while (i < n && Object.prototype.hasOwnProperty.call(NUM_UNIT_EXP, s.charAt(i))) { unitRaw += s.charAt(i); i++; }
+      if (!(/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(numRaw) || /^\d+(?:\.\d+)?$/.test(numRaw))) return { ok: false, reason: 'format' };
+      var clean = numRaw.replace(/,/g, '');
+      var parts = clean.split('.');
+      var intPart = parts[0], frac = parts[1] || '';
+      var exp = 0;
+      for (var u = 0; u < unitRaw.length; u++) exp += NUM_UNIT_EXP[unitRaw.charAt(u)];
+      if (frac.length > exp) return { ok: false, reason: 'decimal' };
+      var shift = exp - frac.length;
+      var val = BigInt((intPart + frac).replace(/^0+(?=\d)/, '') || '0');
+      for (var k = 0; k < shift; k++) val *= TEN;
+      if (unitRaw && exp >= 4) {
+        lastBigExp = exp;
+      } else if (lastBigExp >= 8) {
+        /* '1억2천'처럼 억·조·경 뒤에 만 단위 없이 십·백·천(또는 단위 없음)만 쓰면 '1억 2천만'인지 분명하지 않음 */
+        return { ok: false, reason: 'ambiguous' };
+      }
+      total += val;
+      tokens++;
+    }
+    if (!tokens) return { ok: false, reason: 'format' };
+    if (total >= LIMIT) return { ok: false, reason: 'range' };
+    return { ok: true, value: total };
+  }
 
   function parseNumericInput(raw) {
     var s = stripSpace(norm(raw));
     if (!s) return { ok: false, empty: true };
     if (/^[-−–—△▲]/.test(s) || /^\(.+\)$/.test(s)) return { ok: false, reason: 'negative' };
     s = s.replace(/^[₩￦]/, '');
+    s = s.replace(/^(일금|一金|금)/, '');
     if (!s) return { ok: false, reason: 'format' };
-    var exp = 0;
-    for (var i = 0; i < NUM_SUFFIXES.length; i++) {
-      var suf = NUM_SUFFIXES[i][0];
-      if (s.length > suf.length && s.slice(-suf.length) === suf) {
-        exp = NUM_SUFFIXES[i][1];
-        s = s.slice(0, s.length - suf.length);
-        break;
-      }
+    s = s.replace(/(원정|원整|원|정)$/, '');
+    if (!s) return { ok: false, reason: 'format' };
+    if (/^\d+$/.test(s) || /^\d{1,3}(?:,\d{3})+$/.test(s)) {
+      var digits = s.replace(/,/g, '').replace(/^0+(?=\d)/, '');
+      if (digits.length > MAX_DIGITS) return { ok: false, reason: 'range' };
+      return { ok: true, digits: digits };
     }
-    if (!/^\d+$/.test(s) && !/^\d{1,3}(?:,\d{3})+$/.test(s)) return { ok: false, reason: 'format' };
-    var digits = s.replace(/,/g, '').replace(/^0+(?=\d)/, '');
-    if (exp > 0 && digits !== '0') digits += new Array(exp + 1).join('0');
-    digits = digits.replace(/^0+(?=\d)/, '');
-    if (digits.length > MAX_DIGITS) return { ok: false, reason: 'range' };
-    return { ok: true, digits: digits };
+    var r = parseMixedNumber(s);
+    if (!r.ok) return r;
+    var d = r.value.toString().replace(/^0+(?=\d)/, '');
+    if (d.length > MAX_DIGITS) return { ok: false, reason: 'range' };
+    return { ok: true, digits: d };
   }
 
   /* ---------------- ② 한글·한자 금액 → 숫자 ---------------- */
@@ -565,13 +603,18 @@
 
     var total = ZERO, section = ZERO, current = ZERO;
     var lastBig = null, lastSmall = null, any = false;
+    var prevWordDigit = false;
     for (var i = 0; i < s.length; i++) {
       var ch = s.charAt(i);
       if (ch >= '0' && ch <= '9') {
         current = current * TEN + BigInt(ch.charCodeAt(0) - 48);
+        prevWordDigit = false;
         any = true;
       } else if (Object.prototype.hasOwnProperty.call(WORD_DIGITS, ch)) {
+        /* '구구'처럼 숫자 글자를 잇달아 쓰면 다른 숫자 글자와 이어 붙이지 않는다 */
+        if (prevWordDigit) return { ok: false, reason: 'stacked' };
         current = current * TEN + BigInt(WORD_DIGITS[ch]);
+        prevWordDigit = true;
         any = true;
       } else if (Object.prototype.hasOwnProperty.call(WORD_SMALL, ch)) {
         var su = WORD_SMALL[ch];
@@ -579,6 +622,7 @@
         section += (current === ZERO ? BigInt(1) : current) * su;
         current = ZERO;
         lastSmall = su;
+        prevWordDigit = false;
         any = true;
       } else if (Object.prototype.hasOwnProperty.call(WORD_BIG, ch)) {
         var bu = WORD_BIG[ch];
@@ -590,12 +634,15 @@
         current = ZERO;
         lastBig = bu;
         lastSmall = null;
+        prevWordDigit = false;
         any = true;
       } else {
         return { ok: false, reason: 'format' };
       }
     }
     if (!any) return { ok: false, reason: 'format' };
+    /* '1억2천'처럼 억·조·경 뒤에 '만' 없이 숫자·십·백·천만 남으면 '1억 2천만'인지 불분명 */
+    if (lastBig !== null && lastBig >= BigInt(100000000) && (section + current) > 0) return { ok: false, reason: 'ambiguous' };
     total += section + current;
     if (total >= LIMIT) return { ok: false, reason: 'range' };
     return { ok: true, value: total };
@@ -626,8 +673,8 @@
   /* ---------------- ① DOM ---------------- */
   var numInput = document.getElementById('numInput');
   var numNote = document.getElementById('numNote');
-  var NUM_KEYS = ['koPlain', 'koFormal', 'hanjaPlain', 'hanjaFormal'];
-  var numEls = {}, numBtns = {}, numTexts = { koPlain: '', koFormal: '', hanjaPlain: '', hanjaFormal: '' };
+  var NUM_KEYS = ['koPlain', 'koFormal', 'koRule', 'hanjaPlain', 'hanjaFormal'];
+  var numEls = {}, numBtns = {}, numTexts = { koPlain: '', koFormal: '', koRule: '', hanjaPlain: '', hanjaFormal: '' };
   NUM_KEYS.forEach(function (k) {
     numEls[k] = document.getElementById(k);
     numBtns[k] = document.getElementById('copy' + k.charAt(0).toUpperCase() + k.slice(1));
@@ -637,21 +684,26 @@
     var r = parseNumericInput(numInput.value);
     var w = r.ok ? digitsToWords(r.digits) : null;
     if (!r.ok || !w) {
-      numTexts = { koPlain: '', koFormal: '', hanjaPlain: '', hanjaFormal: '' };
+      numTexts = { koPlain: '', koFormal: '', koRule: '', hanjaPlain: '', hanjaFormal: '' };
       NUM_KEYS.forEach(function (k) { numEls[k].textContent = '—'; numBtns[k].disabled = true; });
       if (r.empty) {
-        numNote.textContent = '금액을 입력하면 한글 금액과 한자 금액으로 바꿔 드려요. 예: 12,340,000 · 3,500만원';
+        numNote.textContent = '금액을 입력하면 한글 금액과 한자 금액으로 바꿔 드려요. 예: 12,340,000 · 3,500만원 · 1억 2천만원 · 1.5억';
       } else if (r.reason === 'negative') {
         numNote.textContent = '0원 이상의 금액만 변환합니다. (음수는 지원하지 않아요)';
       } else if (r.reason === 'range') {
         numNote.textContent = '금액이 너무 큽니다. 0원 ~ 99,999,999,999,999,999,999원(9,999경…)까지 변환할 수 있어요.';
+      } else if (r.reason === 'decimal') {
+        numNote.textContent = '숫자(금액)로 읽을 수 없어요 — 소수점은 ‘1.5억’처럼 단위가 붙을 때만 지원해요.';
+      } else if (r.reason === 'ambiguous') {
+        numNote.textContent = '‘1억2천’처럼 큰 단위 뒤에 ‘만’을 빼고 쓰면 뜻이 분명하지 않아요. ‘1억 2천만’처럼 ‘만’을 붙이거나 숫자로 정확히 입력해 주세요.';
       } else {
-        numNote.textContent = '숫자(금액)로 읽을 수 없어요. 예: 12,340,000 · 12,340,000원 · 3,500만원 (소수점·음수는 지원하지 않아요)';
+        numNote.textContent = '숫자(금액)로 읽을 수 없어요. 예: 12,340,000 · 3,500만원 · 1억 2천만원 · 1.5억 (음수는 지원하지 않아요)';
       }
       return;
     }
     numTexts.koPlain = w.ko + ' 원';
     numTexts.koFormal = '일금 ' + w.ko + ' 원정';
+    numTexts.koRule = '금' + r.digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원(금' + w.ko.replace(/\s+/g, '') + '원)';
     numTexts.hanjaPlain = w.hanja + '圓';
     numTexts.hanjaFormal = '一金 ' + w.hanja + '圓整';
     NUM_KEYS.forEach(function (k) { numEls[k].textContent = numTexts[k]; numBtns[k].disabled = false; });
@@ -681,6 +733,10 @@
         koNote.textContent = '0원 이상의 금액만 변환합니다. (음수는 지원하지 않아요)';
       } else if (r.reason === 'range') {
         koNote.textContent = '금액이 너무 큽니다. 0원 ~ 99,999,999,999,999,999,999원(9,999경…)까지 변환할 수 있어요.';
+      } else if (r.reason === 'stacked') {
+        koNote.textContent = '‘구구’처럼 숫자 글자를 이어 쓰면 숫자로 읽지 않아요. ‘구십구’나 ‘99’처럼 써 주세요.';
+      } else if (r.reason === 'ambiguous') {
+        koNote.textContent = '‘1억2천’처럼 큰 단위 뒤에 ‘만’을 빼고 쓰면 뜻이 분명하지 않아요. ‘1억 2천만 원’처럼 ‘만’까지 쓰거나 ‘120,000,000’처럼 숫자로 입력해 주세요.';
       } else {
         koNote.textContent = '한글 금액으로 읽을 수 없어요. 예: 삼십육만 원 · 일금 일천이백삼십사만 원정 · 일조 원 (차례가 바뀐 단위는 읽지 못해요)';
       }
