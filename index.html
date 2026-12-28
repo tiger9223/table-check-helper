@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>표 검산 도우미 — Table Check Helper</title>
-<meta name="description" content="웹페이지 표의 합계·평균을 즉석에서 검산하고 Excel용 TSV/CSV/마크다운으로 복사하는 브라우저 확장프로그램의 공식 안내 페이지입니다.">
+<meta name="description" content="웹 표 합계 검산 — 합계가 안 맞으면 차이 금액과 틀린 칸을 표시해 주는 브라우저 확장프로그램. 공문용 한글 금액('일금 … 원정') 변환과 엑셀용 복사(TSV/CSV)도 함께 합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tiger9223.github.io/table-check-helper/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="표 검산 도우미">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="표 검산 도우미 — Table Check Helper">
-<meta property="og:description" content="웹페이지 표의 합계·평균을 즉석에서 검산하고 Excel용 TSV/CSV/마크다운으로 복사하는 브라우저 확장프로그램의 공식 안내 페이지입니다.">
+<meta property="og:description" content="웹 표 합계 검산 — 합계가 안 맞으면 차이 금액과 틀린 칸을 표시해 주는 브라우저 확장프로그램. 공문용 한글 금액('일금 … 원정') 변환과 엑셀용 복사(TSV/CSV)도 함께 합니다.">
 <meta property="og:url" content="https://tiger9223.github.io/table-check-helper/">
 <meta property="og:image" content="https://tiger9223.github.io/table-check-helper/og-table-cross-check.png">
 <meta property="og:image:type" content="image/png">
@@ -33,7 +33,8 @@
       "url": "https://tiger9223.github.io/table-check-helper/",
       "installUrl": [
         "https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm",
-        "https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh"
+        "https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh",
+        "https://addons.mozilla.org/en-US/firefox/addon/%ED%91%9C-%EA%B2%80%EC%82%B0-%EB%8F%84%EC%9A%B0%EB%AF%B8-table-check-helper/"
       ],
       "softwareVersion": "1.0.2",
       "inLanguage": "ko",
@@ -100,7 +101,7 @@
 
   <div class="card">
     <h2>무엇을 하나요?</h2>
-    <p>웹페이지에 있는 표를 읽어 합계·평균을 즉석에서 검산하고, 견적서·품의서·예산표에 필요한 한글 금액 변환과 Excel용 복사(TSV/CSV/마크다운)를 한 번에 해 주는 브라우저 확장프로그램입니다.</p>
+    <p>웹페이지에 있는 표를 읽어 <b>표 합계 검산</b>을 하고, 합계가 안 맞으면 <b>차이 금액과 틀린 칸을 표시</b>해 주는 브라우저 확장프로그램입니다. 견적서·품의서·예산표에 필요한 한글 금액 변환(일금 … 원정)과 엑셀용 복사(TSV/CSV/마크다운)도 함께 합니다.</p>
     <ul>
       <li>툴바 아이콘을 누를 때에만 현재 탭의 표를 읽습니다. 평소에는 어떤 웹페이지에도 접근하지 않습니다.</li>
       <li>표 탐지·계산·변환·복사·내보내기는 모두 브라우저 안에서만 처리하며, 표 데이터를 어떤 서버로도 보내지 않습니다.</li>
@@ -113,26 +114,26 @@
     <ul>
       <li><b>Chrome 웹 스토어 (정식 게시)</b>: <a href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">표 검산 도우미 — Table Check Helper</a> (v1.0.2 정식 게시)</li>
       <li><b>Edge 추가 기능 스토어 (정식 게시)</b>: <a href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">표 검산 도우미 — Table Check Helper</a> (v1.0.2 정식 게시)</li>
-      <li><b>Firefox Add-ons (AMO)</b>: 현재 심사 중입니다. 승인 전에는 서명되지 않은 확장이라 Firefox에서 <b>임시 설치만 가능</b>하며, 브라우저를 재시작하면 사라집니다.</li>
+      <li><b>Firefox Add-ons (AMO) (정식 게시)</b>: <a href="https://addons.mozilla.org/en-US/firefox/addon/%ED%91%9C-%EA%B2%80%EC%82%B0-%EB%8F%84%EC%9A%B0%EB%AF%B8-table-check-helper/">표 검산 도우미 — Table Check Helper</a> (v1.0.2 정식 게시)</li>
     </ul>
-    <p>결제 없이 먼저 써 보려면 아래 무료 체험 zip을 내려받아 설치하세요. 무료 체험 3회 뒤에도 PRO 기능을 계속 쓰려면 Gumroad 라이선스 키($7 · 1회 구매 · 평생 사용)를 팝업의 "프로 라이선스" 칸에 입력하면 됩니다.</p>
+    <p>결제 없이 먼저 써 보려면 위 스토어에서 무료로 설치하세요. 무료 체험 3회 뒤에도 PRO 기능을 계속 쓰려면 Gumroad 라이선스 키($7 · 1회 구매 · 평생 사용)를 팝업의 "프로 라이선스" 칸에 입력하면 됩니다.</p>
     <div class="links">
       <a class="btn" href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">Chrome 웹 스토어에서 무료 설치</a>
       <a class="btn secondary" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
+      <a class="btn secondary" href="https://addons.mozilla.org/en-US/firefox/addon/%ED%91%9C-%EA%B2%80%EC%82%B0-%EB%8F%84%EC%9A%B0%EB%AF%B8-table-check-helper/">Firefox Add-ons에서 무료 설치</a>
       <a class="btn secondary" href="table-cross-check.html#tool">웹 무료 표 검산 도구</a>
       <a class="btn secondary" href="korean-amount-converter.html">한글 금액 변환기</a>
-      <a class="btn secondary" href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">Edge(Chromium)용 zip · v1.0.2</a>
-      <a class="btn secondary" href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-firefox.zip">Firefox 140+용 zip · v1.0.2</a>
+      <a class="btn secondary" href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">Edge용 zip (수동 백업) · v1.0.2</a>
+      <a class="btn secondary" href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-firefox.zip">Firefox용 zip (수동 백업) · v1.0.2</a>
       <a class="btn secondary" href="https://clscjr.gumroad.com/l/table-check-helper-pro">Gumroad PRO ($7)</a>
     </div>
-    <p><small>Edge 수동 설치: zip 압축을 풀고 <code>edge://extensions</code> → 개발자 모드 켜기 → "압축 해제된 확장 프로그램을 로드"에서 압축을 푼 폴더를 선택하세요.
-    Firefox 임시 설치: <code>about:debugging</code> → "임시적인 부가기능 로드" → 압축을 푼 폴더의 <code>manifest.json</code>을 선택하세요(재시작 시 사라짐).
-    Chrome 웹 스토어·Microsoft Edge 추가 기능 스토어 정식 게시(v1.0.2) — Chrome·Edge에서 바로 설치할 수 있습니다. · Firefox 140+는 AMO 심사 중이라 임시 설치(zip)만 가능 · 웹 무료 도구(표 검산·한글 금액 변환) 바로 사용 가능.</small></p>
+    <p><small>Chrome 웹 스토어·Microsoft Edge 추가 기능 스토어·Firefox Add-ons(AMO) 정식 게시(v1.0.2) — Chrome·Edge·Firefox에서 바로 설치할 수 있습니다. · 웹 무료 도구(표 검산·한글 금액 변환) 바로 사용 가능.<br>
+    보조 수동 설치(백업용): Edge는 zip 압축을 풀고 <code>edge://extensions</code> → 개발자 모드 켜기 → "압축 해제된 확장 프로그램을 로드"에서 압축을 푼 폴더를 선택, Firefox는 압축을 푼 폴더의 <code>manifest.json</code>을 <code>about:debugging</code> → "임시적인 부가기능 로드"에서 선택합니다(브라우저를 재시작하면 사라짐).</small></p>
   </div>
 
   <div class="card">
-    <h2>표 합계·교차 검산 &amp; 공문 한글 금액 변환</h2>
-    <p>웹 표의 가로·세로 합계를 교차 검산하고 금액을 공문용 한글 금액('일금 … 원정')으로 바꾸는 방법은 <a href="table-cross-check.html">표 합계·교차 검산 · 한글 금액 변환 안내</a>에서 자세히 볼 수 있습니다. 설치 없이 지금 써 보는 <b>웹 무료 도구(금액 → 한글 금액 변환, 표 붙여넣기 합계·교차 검산)</b>도 그 페이지에 있습니다.</p>
+    <h2>표 합계 검산 &amp; 공문 한글 금액 변환</h2>
+    <p>웹 표의 가로·세로 합계를 교차 검산해 <b>차이 금액과 틀린 칸을 표시</b>하고 금액을 공문용 한글 금액('일금 … 원정')으로 바꾸는 방법은 <a href="table-cross-check.html">표 합계 검산 — 차이 금액과 틀린 칸 표시 · 한글 금액 변환 안내</a>에서 자세히 볼 수 있습니다. 설치 없이 지금 써 보는 <b>웹 무료 도구(금액 → 한글 금액 변환, 표 붙여넣기 합계·교차 검산)</b>도 그 페이지에 있습니다.</p>
     <p>금액 변환만 따로 쓰려면 <a href="korean-amount-converter.html"><b>한글 금액 변환기 — 숫자 ↔ 한글·한자 금액(일금…원정) 무료 변환</b></a>을 바로 열면 됩니다. 숫자 금액을 한글·공문용('일금 … 원정')·한자(갖은자) 금액으로 바꾸고, 한글 금액을 넣으면 숫자로 되돌려 줍니다.</p>
   </div>
 

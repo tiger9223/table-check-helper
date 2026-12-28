@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>웹 표 합계·교차 검산 계산기 | 공문 한글 금액 변환</title>
-<meta name="description" content="설치 없이 웹에서 표 합계·교차 검산과 공문용 한글 금액 '일금 … 원정' 변환을 무료로 계산합니다. 페이지 표를 자동 검산하는 브라우저 확장 안내. 표 데이터는 브라우저 안에서만 처리.">
+<title>표 합계 검산 계산기 — 차이 금액과 틀린 칸 표시 | 한글 금액 변환(일금 원정)</title>
+<meta name="description" content="웹 표 합계 검산 — 합계가 안 맞으면 차이 금액과 틀린 칸을 표시해 주는 무료 계산기. 숫자 금액은 공문용 '일금 … 원정'으로 바꾸고, 페이지 표를 자동 검산하는 브라우저 확장 안내. 표 데이터는 브라우저 안에서만 처리.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tiger9223.github.io/table-check-helper/table-cross-check.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3E%ED%91%9C%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="표 검산 도우미">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="웹 표 합계·교차 검산 &amp; 공문 한글 금액 변환 — 표 검산 도우미">
-<meta property="og:description" content="웹 표의 합계를 가로·세로 교차 검산해 불일치 칸을 빨간 박스로 표시하고, 금액은 공문용 '일금 … 원정'으로 바꿔 주는 브라우저 확장. 설치 없이 바로 쓰는 웹 무료 계산기도 함께 제공. 표 데이터는 내 브라우저에서만 처리.">
+<meta property="og:title" content="표 합계 검산 — 차이 금액과 틀린 칸 표시 · 한글 금액 변환(일금 원정) — 표 검산 도우미">
+<meta property="og:description" content="웹 표 합계 검산 — 합계가 안 맞으면 차이 금액과 틀린 칸을 빨간 박스로 표시하고, 금액은 공문용 '일금 … 원정'으로 바꿔 주는 브라우저 확장. 설치 없이 바로 쓰는 웹 무료 계산기도 함께 제공. 표 데이터는 내 브라우저에서만 처리.">
 <meta property="og:url" content="https://tiger9223.github.io/table-check-helper/table-cross-check.html">
 <meta property="og:image" content="https://tiger9223.github.io/table-check-helper/og-table-cross-check.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="웹 표 합계·교차 검산 &amp; 공문 한글 금액 변환 — 표 검산 도우미">
+<meta property="og:image:alt" content="표 합계 검산 — 차이 금액과 틀린 칸 표시 · 한글 금액 변환 — 표 검산 도우미">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="웹 표 합계·교차 검산 &amp; 공문 한글 금액 변환 — 표 검산 도우미">
-<meta name="twitter:description" content="웹 표 합계를 가로·세로 교차 검산하고 금액을 '일금 … 원정'으로. 표 데이터는 브라우저 안에서만 계산한다.">
+<meta name="twitter:title" content="표 합계 검산 — 차이 금액과 틀린 칸 표시 · 한글 금액 변환(일금 원정) — 표 검산 도우미">
+<meta name="twitter:description" content="웹 표 합계 검산 — 합계가 안 맞으면 차이 금액과 틀린 칸을 표시. 금액은 '일금 … 원정'으로. 표 데이터는 브라우저 안에서만 계산한다.">
 <meta name="twitter:image" content="https://tiger9223.github.io/table-check-helper/og-table-cross-check.png">
 <style>
   :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --fg:#0f172a; --muted:#5b6b82; --line:#e2e8f0; --accent:#2563eb; --accent2:#0ea5e9; --soft:#eff6ff; --bad:#dc2626; --badbg:#fee2e2; --ok:#15803d; --okbg:#dcfce7; --codebg:#f1f5f9; }
@@ -147,11 +147,12 @@
       "url": "https://tiger9223.github.io/table-check-helper/table-cross-check.html",
       "installUrl": [
         "https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm",
-        "https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh"
+        "https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh",
+        "https://addons.mozilla.org/en-US/firefox/addon/%ED%91%9C-%EA%B2%80%EC%82%B0-%EB%8F%84%EC%9A%B0%EB%AF%B8-table-check-helper/"
       ],
       "softwareVersion": "1.0.2",
       "inLanguage": "ko",
-      "description": "웹페이지 표의 가로·세로 합계를 교차 검산하고 금액을 공문용 한글 금액(일금 … 원정)으로 변환하는 브라우저 확장프로그램. 표 데이터는 브라우저 안에서만 처리한다.",
+      "description": "웹페이지 표의 가로·세로 합계를 교차 검산해 차이 금액과 틀린 칸을 표시하고 금액을 공문용 한글 금액(일금 … 원정)으로 변환하는 브라우저 확장프로그램. 표 데이터는 브라우저 안에서만 처리한다.",
       "offers": [
         { "@type": "Offer", "name": "무료 체험", "price": "0", "priceCurrency": "USD", "description": "합계·평균·한글 금액 변환·TSV/CSV 복사 무료, PRO 기능은 3회 체험" },
         { "@type": "Offer", "name": "PRO 평생 라이선스", "price": "7", "priceCurrency": "USD", "url": "https://clscjr.gumroad.com/l/table-check-helper-pro", "description": "1회 구매 · 평생 사용 · 교차 검산·단위 정규화·일괄 내보내기" }
@@ -184,7 +185,7 @@
         {
           "@type": "Question",
           "name": "어떤 브라우저에서 쓸 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Chrome 웹 스토어와 Microsoft Edge 추가 기능 스토어에서 정식 게시(v1.0.2)되어 있어 Chrome·Edge에서 바로 설치할 수 있습니다. zip 수동 설치로 다른 Chromium 브라우저에도 설치할 수 있고, Firefox 140 이상은 AMO 심사가 끝날 때까지 임시 설치만 됩니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Chrome 웹 스토어·Microsoft Edge 추가 기능 스토어·Firefox Add-ons(AMO)에서 정식 게시(v1.0.2)되어 있어 Chrome·Edge·Firefox에서 바로 설치할 수 있습니다. zip 수동 설치는 보조 백업용입니다." }
         },
         {
           "@type": "Question",
@@ -214,14 +215,15 @@
 
 <main class="wrap">
   <div class="hero">
-    <span class="eyebrow">웹 표 합계·교차 검산 · 공문 한글 금액 변환</span>
-    <h1>웹 표 합계·교차 검산 &amp; <span class="hl">공문 한글 금액('일금…원정') 변환</span></h1>
-    <p class="lead">견적서·품의서·예산표 같은 웹페이지 표를 열어 두고 툴바 아이콘만 누르면, <b>가로·세로 합계가 서로 맞는지 교차 검산</b>하고 숫자를 <b>공문용 한글 금액 "일금 … 원정"</b>으로 바꿔 줍니다. 교차 검산은 무료 체험 3회 뒤 PRO 기능이고, 아래 <a href="#tool">바로 쓰는 웹 무료 도구</a>는 설치 없이 지금 바로 쓸 수 있습니다. 표 데이터는 밖으로 나가지 않고 내 브라우저 안에서만 계산합니다.</p>
+    <span class="eyebrow">표 합계 검산 · 한글 금액 변환(일금 원정)</span>
+    <h1>웹 표 합계 검산 — 합계가 안 맞으면 <span class="hl">차이 금액과 틀린 칸</span>을 표시</h1>
+    <p class="lead">견적서·품의서·예산표 같은 웹페이지 표의 <b>표 합계 검산</b>을 해 줍니다. 가로·세로 합계가 서로 안 맞으면 <b>차이 금액과 틀린 칸을 빨간 박스로 표시</b>하고, 숫자는 <b>한글 금액 "일금 … 원정"</b>으로 바꿔 줍니다. 교차 검산은 무료 체험 3회 뒤 PRO 기능이고, 아래 <a href="#tool">바로 쓰는 웹 무료 도구</a>는 설치 없이 지금 바로 쓸 수 있습니다. 표 데이터는 밖으로 나가지 않고 내 브라우저 안에서만 계산합니다.</p>
     <div class="cta">
       <a class="btn" href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">Chrome 웹 스토어에서 무료 설치</a>
       <a class="btn sec" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
+      <a class="btn sec" href="https://addons.mozilla.org/en-US/firefox/addon/%ED%91%9C-%EA%B2%80%EC%82%B0-%EB%8F%84%EC%9A%B0%EB%AF%B8-table-check-helper/">Firefox Add-ons에서 무료 설치</a>
     </div>
-    <p class="note">Chrome 웹 스토어·Microsoft Edge 추가 기능 스토어 정식 게시(v1.0.2) · Firefox 140+는 AMO 심사 중이라 임시 설치(zip)만 가능 · PRO $7 (1회 구매·평생)은 <a href="#price">가격 안내</a> 참고</p>
+    <p class="note">Chrome 웹 스토어·Microsoft Edge 추가 기능 스토어·Firefox Add-ons(AMO) 정식 게시(v1.0.2) · PRO $7 (1회 구매·평생)은 <a href="#price">가격 안내</a> 참고</p>
   </div>
 
   <section id="tool">
@@ -229,7 +231,7 @@
     <p class="note" style="margin-top:-4px">설치 없이 지금 쓸 수 있습니다. 입력한 금액과 붙여넣은 표 데이터는 <b>서버로 전송되지 않고 이 브라우저 안에서만</b> 계산합니다.</p>
     <div class="grid2" style="margin-top:12px">
       <div class="tool" id="tool-amount">
-        <h3><span class="tag free">무료</span> ① 금액 → 공문 한글 금액</h3>
+        <h3><span class="tag free">무료</span> ① 숫자 금액 → 일금 ○○원정</h3>
         <p class="note" style="margin:2px 0 0">금액을 입력하면 한글 금액과 공문용 <code>일금 … 원정</code> 표기가 바로 나옵니다. (확장과 같은 변환 로직)</p>
         <label for="amtInput">금액 (원)</label>
         <input id="amtInput" type="text" inputmode="numeric" autocomplete="off" value="12,340,000" placeholder="예: 12,340,000">
@@ -268,6 +270,7 @@
           <div class="links">
             <a class="btn sm" href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">Chrome에서 무료 설치</a>
             <a class="btn sec sm" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Edge에서 무료 설치</a>
+            <a class="btn sec sm" href="https://addons.mozilla.org/en-US/firefox/addon/%ED%91%9C-%EA%B2%80%EC%82%B0-%EB%8F%84%EC%9A%B0%EB%AF%B8-table-check-helper/">Firefox에서 무료 설치</a>
             <a class="btn sec sm" href="https://clscjr.gumroad.com/l/table-check-helper-pro">PRO ($7) 보기</a>
           </div>
         </div>
@@ -288,7 +291,7 @@
   </section>
 
   <section id="pain">
-    <h2>엑셀로 복사해서 눈으로 더해 보셨나요?</h2>
+    <h2>표 합계, 눈으로 더해 보셨나요?</h2>
     <div class="grid2">
       <div class="card">
         <h3>합계가 틀린 칸을 찾느라</h3>
@@ -318,7 +321,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3><span class="tag free">무료</span> 공문 한글 금액 변환</h3>
+        <h3><span class="tag free">무료</span> 숫자 금액을 일금 ○○원정으로 — 표에서 클릭 한 번</h3>
         <ul>
           <li>숫자 → 한글 금액: <code>12,340,000</code> → <b>일천이백삼십사만 원</b></li>
           <li>공문용 표기: <b>일금 일천이백삼십사만 원정</b></li>
@@ -327,7 +330,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3><span class="tag pro">PRO · 체험 3회</span> 가로·세로 교차 합계 검산</h3>
+        <h3><span class="tag pro">PRO · 체험 3회</span> 표 합계 검산 — 차이 금액·틀린 칸 표시</h3>
         <ul>
           <li><b>합계·총계·소계·계·total</b> 라벨이 붙은 행·열을 자동 인식해 세로 합 · 가로 합 · 총합계를 서로 대조</li>
           <li>불일치한 칸을 <b>빨간 박스</b>로 표시하고 <b>차이 금액</b> 안내</li>
@@ -363,7 +366,7 @@
   </section>
 
   <section id="demo">
-    <h2>교차 검산은 이렇게 보여 줍니다</h2>
+    <h2>표 합계 검산은 이렇게 보여 줍니다</h2>
     <div class="demo">
       <table aria-label="교차 검산 예시">
         <thead>
@@ -386,7 +389,7 @@
       <p class="cap">행 합계 열을 그대로 더하면 23,500,000 + 8,400,000 + 3,550,000 = 35,450,000이지만 총합계 칸은 35,350,000입니다. 확장은 <b>총합계 칸을 행 합계들의 합이 아니라 데이터 셀 6개의 실제 합</b>(12,000,000 + 11,500,000 + 4,200,000 + 4,200,000 + 1,800,000 + 1,650,000 = 35,350,000)과 대조하므로 총합계는 통과로 표시합니다. 어긋난 원인은 운영비 행 합계 한 칸뿐입니다. (세로 합계 1분기 18,000,000 · 2분기 17,350,000도 각각 데이터 합과 일치합니다.)</p>
     </div>
     <div class="demo" style="margin-top:14px">
-      <p style="margin:0 0 8px"><b>한글 금액 변환 예시</b></p>
+      <p style="margin:0 0 8px"><b>한글 금액 변환(일금 원정) 예시</b></p>
       <ul style="margin:0">
         <li><code>360,000</code> → 삼십육만 원 · 공문용 <b>일금 삼십육만 원정</b></li>
         <li><code>12,340,000</code> → 일천이백삼십사만 원 · 공문용 <b>일금 일천이백삼십사만 원정</b></li>
@@ -423,9 +426,10 @@
     <div class="links">
       <a class="btn" href="https://chromewebstore.google.com/detail/kcofilfelghempkcmiapfjhdabfpgdmm">Chrome 웹 스토어에서 무료 설치</a>
       <a class="btn sec" href="https://microsoftedge.microsoft.com/addons/detail/mkdeelhgfijnoeoklmmlaolonfaphhdh">Microsoft Edge에서 무료 설치</a>
+      <a class="btn sec" href="https://addons.mozilla.org/en-US/firefox/addon/%ED%91%9C-%EA%B2%80%EC%82%B0-%EB%8F%84%EC%9A%B0%EB%AF%B8-table-check-helper/">Firefox Add-ons에서 무료 설치</a>
       <a class="btn sec" href="https://clscjr.gumroad.com/l/table-check-helper-pro">Gumroad에서 PRO ($7) 구매</a>
     </div>
-    <p class="note" style="margin-top:12px">보조 설치 경로 — <a href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">무료 체험 zip (v1.0.2)</a>는 압축을 풀어 브라우저 확장 페이지에서 <b>개발자 모드</b>를 켜고 ‘압축 해제된 확장 프로그램 로드’로 설치합니다(일반 사용자에게는 Chrome·Edge 스토어 설치를 권장). <a href="https://github.com/tiger9223/table-check-helper/releases">GitHub 릴리스(모든 zip)</a></p>
+    <p class="note" style="margin-top:12px">보조 설치 경로(수동 백업용) — <a href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-edge.zip">Edge용 zip (v1.0.2)</a>는 압축을 풀어 브라우저 확장 페이지에서 <b>개발자 모드</b>를 켜고 ‘압축 해제된 확장 프로그램 로드’로 설치하고, <a href="https://github.com/tiger9223/table-check-helper/releases/download/v1.0.2/table-check-helper-firefox.zip">Firefox용 zip (v1.0.2)</a>은 <code>about:debugging</code>의 ‘임시적인 부가기능 로드’로 설치합니다(일반 사용자에게는 Chrome·Edge·Firefox 스토어 설치를 권장). <a href="https://github.com/tiger9223/table-check-helper/releases">GitHub 릴리스(모든 zip)</a></p>
   </section>
 
   <section id="faq">
@@ -448,7 +452,7 @@
     </details>
     <details class="faq">
       <summary>어떤 브라우저에서 쓸 수 있나요?</summary>
-      <p>Chrome 웹 스토어와 Microsoft Edge 추가 기능 스토어에서 정식 게시(v1.0.2)되어 있어 Chrome·Edge에서 바로 설치할 수 있습니다. zip 수동 설치로 다른 Chromium 브라우저에도 설치할 수 있고, Firefox 140 이상은 AMO 심사가 끝날 때까지 임시 설치만 됩니다.</p>
+      <p>Chrome 웹 스토어·Microsoft Edge 추가 기능 스토어·Firefox Add-ons(AMO)에서 정식 게시(v1.0.2)되어 있어 Chrome·Edge·Firefox에서 바로 설치할 수 있습니다. zip 수동 설치는 보조 백업용입니다.</p>
     </details>
     <details class="faq">
       <summary>무료로 어디까지 쓸 수 있나요?</summary>
@@ -467,7 +471,7 @@
       <a class="btn sec" href="https://github.com/tiger9223/table-check-helper">GitHub 저장소</a>
       <a class="btn sec" href="mailto:clscjr8496@gmail.com">문의 메일</a>
     </div>
-    <p class="note">결과는 검산 보조용입니다. 최종 금액·법적 효력은 원본 문서와 회계 기준에 따라 확인해 주세요. 마지막 갱신: 2026-12-27.</p>
+    <p class="note">결과는 검산 보조용입니다. 최종 금액·법적 효력은 원본 문서와 회계 기준에 따라 확인해 주세요. 마지막 갱신: 2026-12-29.</p>
   </section>
 </main>
 
